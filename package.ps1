@@ -11,11 +11,13 @@ $pluginDir = $PSScriptRoot
 $pluginName = "noodled"
 $version = (Select-String -Path "$pluginDir\noodled.php" -Pattern "Version:\s+(.+)" | ForEach-Object { $_.Matches[0].Groups[1].Value.Trim() })
 
-# ── Sync landing page from lab ──
+# ── Landing page ──
+# Since 2026-11-29 the landing page is templates/landing.php (translatable). The
+# lab file is no longer copied in; if it changes after the conversion, warn so
+# the edit gets ported into landing.php by hand instead of being silently lost.
 $landingSrc = "D:\c7\lab\noodled.html"
-if (Test-Path $landingSrc) {
-    Copy-Item $landingSrc "$pluginDir\templates\landing.html" -Force
-    Write-Host "Synced landing page from lab" -ForegroundColor Green
+if ((Test-Path $landingSrc) -and ((Get-Item $landingSrc).LastWriteTime -gt [datetime]'2026-06-05 14:15')) {
+    Write-Host "WARNING: $landingSrc changed after the landing.php conversion; port those edits into templates\landing.php." -ForegroundColor Yellow
 }
 
 # ── Minify assets ──
