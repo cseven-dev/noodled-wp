@@ -96,7 +96,7 @@ echo esc_html( sprintf( __( '%s notes', 'noodled' ), Noodled_Settings::get_brand
   </div>
   <span class="status" id="status"></span>
   <button class="btn btn-sm hide-mobile" onclick="syncPull()" id="syncPullBtn" title="<?php esc_attr_e( 'Sync with GitHub', 'noodled' ); ?>"><?php esc_html_e( 'Sync', 'noodled' ); ?></button>
-  <?php if ( Noodled_Plaud::is_configured() ) : ?>
+  <?php if ( Noodled_Plaud::is_configured() && Noodled_Auth::is_owner() ) : ?>
   <button class="btn btn-sm" onclick="syncPlaud()" id="plaudSyncBtn" title="<?php esc_attr_e( 'Import Plaud recordings', 'noodled' ); ?>"><?php esc_html_e( 'Plaud', 'noodled' ); ?></button>
   <?php endif; ?>
   <button class="btn-icon" onclick="openMenuDashboard()" title="<?php esc_attr_e( 'Menu', 'noodled' ); ?>" id="appMenuBtn" aria-label="<?php esc_attr_e( 'Open menu', 'noodled' ); ?>" aria-haspopup="dialog" aria-expanded="false"><?php echo $noodled_icon( 'menu' ); ?></button>

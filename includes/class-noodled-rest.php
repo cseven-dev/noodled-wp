@@ -218,12 +218,15 @@ class Noodled_REST {
 			[ 'methods' => 'POST', 'callback' => [ __CLASS__, 'ai_ask' ], ] + $auth,
 		] );
 
-		// Plaud sync
+		// Plaud sync. The Plaud token is site-wide (the owner's account), so only the
+		// owner may list or import its recordings; members would otherwise copy the
+		// owner's transcripts into their own notebook.
+		$plaud_owner = [ 'permission_callback' => function() { return self::check_auth() && Noodled_Auth::is_owner(); } ];
 		register_rest_route( $ns, '/plaud/sync', [
-			[ 'methods' => 'POST', 'callback' => [ __CLASS__, 'plaud_sync' ], ] + $auth,
+			[ 'methods' => 'POST', 'callback' => [ __CLASS__, 'plaud_sync' ], ] + $plaud_owner,
 		] );
 		register_rest_route( $ns, '/plaud/status', [
-			[ 'methods' => 'GET', 'callback' => [ __CLASS__, 'plaud_status' ], ] + $auth,
+			[ 'methods' => 'GET', 'callback' => [ __CLASS__, 'plaud_status' ], ] + $plaud_owner,
 		] );
 
 		// Sharing
