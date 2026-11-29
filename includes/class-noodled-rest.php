@@ -277,6 +277,7 @@ class Noodled_REST {
 		$note = Noodled_Notes::get_one( $note_id );
 		if ( ! $note ) return null;
 		$uid = self::current_user_id();
+		if ( $uid <= 0 ) return null; // signed out / pending: no note is "yours"
 		global $wpdb;
 		$nb_id = (int) $wpdb->get_var( $wpdb->prepare(
 			"SELECT notebook_id FROM {$wpdb->prefix}noodled_notes WHERE id = %d", $note_id
@@ -294,6 +295,7 @@ class Noodled_REST {
 		$note = Noodled_Notes::get_one( $note_id );
 		if ( ! $note ) return null;
 		$uid = self::current_user_id();
+		if ( $uid <= 0 ) return null;
 		global $wpdb;
 		$nb_id = (int) $wpdb->get_var( $wpdb->prepare(
 			"SELECT notebook_id FROM {$wpdb->prefix}noodled_notes WHERE id = %d", $note_id
@@ -333,8 +335,10 @@ class Noodled_REST {
 
 	/** Does the current user own this notebook? */
 	private static function owns_notebook( int $notebook_id ): bool {
+		$uid = self::current_user_id();
+		if ( $uid <= 0 ) return false; // owner_id 0 (unowned) is nobody's
 		$nb = Noodled_Notebooks::get_by_id( $notebook_id );
-		return $nb && (int) $nb['owner_id'] === self::current_user_id();
+		return $nb && (int) $nb['owner_id'] === $uid;
 	}
 
 	/** Does the current user own the notebook this note lives in? */

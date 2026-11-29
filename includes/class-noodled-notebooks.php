@@ -425,8 +425,11 @@ class Noodled_Notebooks {
 
 	/**
 	 * Check if a user can access a notebook (owner or has permission).
+	 * User id 0 is "nobody" (signed out, or pending), never the owner of an
+	 * unowned (owner_id 0) notebook.
 	 */
 	public static function user_can_access( int $user_id, int $notebook_id ): bool {
+		if ( $user_id <= 0 ) return false;
 		$nb = self::get_by_id( $notebook_id );
 		if ( ! $nb ) return false;
 		if ( (int) $nb['owner_id'] === $user_id ) return true;
@@ -437,6 +440,7 @@ class Noodled_Notebooks {
 	 * Check if a user can write to a notebook (owner or has write permission).
 	 */
 	public static function user_can_write( int $user_id, int $notebook_id ): bool {
+		if ( $user_id <= 0 ) return false;
 		$nb = self::get_by_id( $notebook_id );
 		if ( ! $nb ) return false;
 		if ( (int) $nb['owner_id'] === $user_id ) return true;

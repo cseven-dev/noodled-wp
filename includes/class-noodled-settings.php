@@ -174,7 +174,14 @@ class Noodled_Settings {
 		if ( ! current_user_can( 'manage_options' ) ) return;
 		if ( empty( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'noodled_evernote_import' ) ) return;
 
-		$result = Noodled_Evernote::import( $_FILES['enex_file']['tmp_name'], 0 );
+		// Import into the importing admin's own notebooks (their noodled_users row),
+		// never owner_id 0: an unowned notebook is reachable by nobody in the app.
+		$owner_id = Noodled_Auth::current_user_id();
+		if ( $owner_id <= 0 ) {
+			add_settings_error( 'noodled_import', 'import_error', __( 'Could not find your noodled account, so nothing was imported.', 'noodled' ), 'error' );
+			return;
+		}
+		$result = Noodled_Evernote::import( $_FILES['enex_file']['tmp_name'], $owner_id );
 		if ( isset( $result['error'] ) ) {
 			add_settings_error( 'noodled_import', 'import_error', $result['error'], 'error' );
 		} else {
