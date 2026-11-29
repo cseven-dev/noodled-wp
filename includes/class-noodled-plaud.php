@@ -77,7 +77,7 @@ class Noodled_Plaud {
 
 			// Build a date prefix + filename for matching
 			$created_ts = ! empty( $rec['start_time'] ) ? (int) $rec['start_time'] / 1000 : 0;
-			$date_str   = $created_ts ? gmdate( 'Y-m-d', $created_ts ) : 'undated';
+			$date_str   = $created_ts ? gmdate( 'Y-m-d', $created_ts ) : __( 'undated', 'noodled' );
 			$title      = $date_str . ' - ' . ( $rec['filename'] ?? 'Recording' );
 			$slug       = self::safe_slug( $title );
 

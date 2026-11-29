@@ -50,7 +50,7 @@ class Noodled_Evernote {
 		$updated_at = self::parse_date( $updated ) ?: $created_at;
 
 		// Get notebook name from tag or default
-		$notebook = 'Evernote Import';
+		$notebook = __( 'Evernote Import', 'noodled' );
 		if ( isset( $note->tag ) ) {
 			// Use first tag as notebook name
 			$notebook = (string) $note->tag;

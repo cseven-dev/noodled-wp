@@ -632,7 +632,7 @@ class Noodled_REST {
 			$content = $zip->getFromIndex( $i );
 			if ( $content === false ) continue;
 			$parts  = explode( '/', str_replace( '\\', '/', $name ) );
-			$folder = count( $parts ) > 1 ? $parts[0] : 'Imported';
+			$folder = count( $parts ) > 1 ? $parts[0] : __( 'Imported', 'noodled' );
 			$parsed = Noodled_Frontmatter::from_markdown( $content );
 			$title  = $parsed['title'] ?: pathinfo( $name, PATHINFO_FILENAME );
 			$body   = $parsed['body'] ?: '';
@@ -1069,13 +1069,13 @@ class Noodled_REST {
 		$map   = self::clip_tokens();
 		$uid   = isset( $map[ $token ] ) ? (int) $map[ $token ] : 0;
 		if ( ! $token || ! $uid ) {
-			return new \WP_REST_Response( [ 'error' => 'Invalid clip token' ], 401 );
+			return new \WP_REST_Response( [ 'error' => __( 'Invalid clip token', 'noodled' ) ], 401 );
 		}
 
 		// Light rate limit per token (a leaked token can't spam-create notes).
 		$rk = 'noodled_clip_' . md5( $token );
 		$n  = (int) get_transient( $rk );
-		if ( $n >= 60 ) return new \WP_REST_Response( [ 'error' => 'Too many clips, try later' ], 429 );
+		if ( $n >= 60 ) return new \WP_REST_Response( [ 'error' => __( 'Too many clips, try later', 'noodled' ) ], 429 );
 		set_transient( $rk, $n + 1, HOUR_IN_SECONDS );
 
 		$title = trim( (string) $req->get_param( 'title' ) );
@@ -1093,7 +1093,7 @@ class Noodled_REST {
 		if ( $text !== '' ) { $lines[] = ''; $lines[] = sanitize_textarea_field( $text ); }
 		$body = implode( "\n", $lines ) . "\n";
 
-		$result = Noodled_Notes::create( 'Web Clips', $title, $body, $uid );
+		$result = Noodled_Notes::create( __( 'Web Clips', 'noodled' ), $title, $body, $uid );
 		if ( isset( $result['error'] ) ) {
 			return new \WP_REST_Response( [ 'error' => $result['error'] ], 500 );
 		}
@@ -1118,20 +1118,20 @@ class Noodled_REST {
 		$map   = self::clip_tokens();
 		$uid   = isset( $map[ $token ] ) ? (int) $map[ $token ] : 0;
 		if ( ! $token || ! $uid ) {
-			return new \WP_REST_Response( [ 'error' => 'Invalid clip token' ], 401 );
+			return new \WP_REST_Response( [ 'error' => __( 'Invalid clip token', 'noodled' ) ], 401 );
 		}
 
 		$rk = 'noodled_clipf_' . md5( $token );
 		$n  = (int) get_transient( $rk );
-		if ( $n >= 120 ) return new \WP_REST_Response( [ 'error' => 'Too many uploads, try later' ], 429 );
+		if ( $n >= 120 ) return new \WP_REST_Response( [ 'error' => __( 'Too many uploads, try later', 'noodled' ) ], 429 );
 		set_transient( $rk, $n + 1, HOUR_IN_SECONDS );
 
 		$filename = ltrim( sanitize_file_name( (string) $req->get_param( 'filename' ) ), '.' );
 		$notebook = trim( (string) $req->get_param( 'notebook' ) );
-		if ( $notebook === '' ) $notebook = 'Inbox';
+		if ( $notebook === '' ) $notebook = __( 'Inbox', 'noodled' );
 		$data_b64 = (string) $req->get_param( 'data' );
 		if ( $filename === '' || $data_b64 === '' ) {
-			return new \WP_REST_Response( [ 'error' => 'filename and data are required' ], 400 );
+			return new \WP_REST_Response( [ 'error' => __( 'filename and data are required', 'noodled' ) ], 400 );
 		}
 
 		$ext       = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
@@ -1141,8 +1141,8 @@ class Noodled_REST {
 		// Text files → the note body (no attachment).
 		if ( in_array( $ext, $text_exts, true ) ) {
 			$raw = base64_decode( $data_b64, true );
-			if ( $raw === false ) return new \WP_REST_Response( [ 'error' => 'Invalid base64 data' ], 400 );
-			if ( strlen( $raw ) > 1048576 ) return new \WP_REST_Response( [ 'error' => 'Text file too large (max 1 MB)' ], 413 );
+			if ( $raw === false ) return new \WP_REST_Response( [ 'error' => __( 'Invalid base64 data', 'noodled' ) ], 400 );
+			if ( strlen( $raw ) > 1048576 ) return new \WP_REST_Response( [ 'error' => __( 'Text file too large (max 1 MB)', 'noodled' ) ], 413 );
 			$body   = wp_check_invalid_utf8( $raw, true );
 			$result = Noodled_Notes::create( $notebook, $base, $body, $uid );
 			if ( isset( $result['error'] ) ) return new \WP_REST_Response( [ 'error' => $result['error'] ], 500 );
