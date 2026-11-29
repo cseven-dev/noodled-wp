@@ -1,11 +1,12 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 <!DOCTYPE html>
-<html lang="en">
+<html <?php language_attributes(); ?>>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Noodled — A Local-First Markdown Note-Taking App for WordPress</title>
-<meta name="description" content="Noodled is a fast, private, local-first markdown notes app that runs on your own WordPress. Wiki-links, GitHub sync, voice memos, offline PWA, family sharing, and 50+ power tools. Free and open.">
-<meta name="keywords" content="note taking app, markdown notes, WordPress note plugin, local-first notes, wiki-links, Evernote alternative, self-hosted notes, private notes app, PKM, personal knowledge management, GitHub sync notes, offline notes, voice memo notes, markdown editor">
+<title><?php echo esc_html__( 'Noodled — A Local-First Markdown Note-Taking App for WordPress', 'noodled' ); ?></title>
+<meta name="description" content="<?php echo esc_attr__( 'Noodled is a fast, private, local-first markdown notes app that runs on your own WordPress. Wiki-links, GitHub sync, voice memos, offline PWA, family sharing, and 50+ power tools. Free and open.', 'noodled' ); ?>">
+<meta name="keywords" content="<?php echo esc_attr__( 'note taking app, markdown notes, WordPress note plugin, local-first notes, wiki-links, Evernote alternative, self-hosted notes, private notes app, PKM, personal knowledge management, GitHub sync notes, offline notes, voice memo notes, markdown editor', 'noodled' ); ?>">
 <meta name="author" content="c-Seven Development">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://noodled.ca/">
@@ -13,16 +14,16 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://noodled.ca/">
-<meta property="og:title" content="Noodled — A Local-First Markdown Note-Taking App for WordPress">
-<meta property="og:description" content="A fast, private notes app where your half-baked thoughts get to connect, link up, and actually go somewhere. Plain markdown. Yours forever. Runs on your own WordPress.">
+<meta property="og:title" content="<?php echo esc_attr__( 'Noodled — A Local-First Markdown Note-Taking App for WordPress', 'noodled' ); ?>">
+<meta property="og:description" content="<?php echo esc_attr__( 'A fast, private notes app where your half-baked thoughts get to connect, link up, and actually go somewhere. Plain markdown. Yours forever. Runs on your own WordPress.', 'noodled' ); ?>">
 <meta property="og:image" content="https://noodled.ca/wp-content/plugins/noodled/assets/og-image.png">
 <meta property="og:site_name" content="Noodled">
-<meta property="og:locale" content="en_CA">
+<meta property="og:locale" content="<?php echo esc_attr( get_locale() ); ?>">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Noodled — Local-First Markdown Notes for WordPress">
-<meta name="twitter:description" content="A fast, private notes app with wiki-links, GitHub sync, voice memos, and 50+ power tools. Runs on your own WordPress. Free.">
+<meta name="twitter:title" content="<?php echo esc_attr__( 'Noodled — Local-First Markdown Notes for WordPress', 'noodled' ); ?>">
+<meta name="twitter:description" content="<?php echo esc_attr__( 'A fast, private notes app with wiki-links, GitHub sync, voice memos, and 50+ power tools. Runs on your own WordPress. Free.', 'noodled' ); ?>">
 <meta name="twitter:image" content="https://noodled.ca/wp-content/plugins/noodled/assets/og-image.png">
 
 <!-- Structured Data -->
@@ -33,7 +34,7 @@
   "name": "Noodled",
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "WordPress",
-  "description": "A local-first markdown note-taking app that runs as a WordPress plugin. Features wiki-links, GitHub sync, voice memos, offline PWA support, family sharing, and 50+ editor tools.",
+  "description": <?php echo wp_json_encode( __( 'A local-first markdown note-taking app that runs as a WordPress plugin. Features wiki-links, GitHub sync, voice memos, offline PWA support, family sharing, and 50+ editor tools.', 'noodled' ) ); ?>,
   "url": "https://noodled.ca",
   "downloadUrl": "https://c7.ca/noodled/noodled.zip",
   "softwareRequirements": "WordPress 5.9+, PHP 8.0+, MySQL",
@@ -48,18 +49,19 @@
     "url": "https://cseven.ca"
   },
   "featureList": [
-    "Markdown editing with live preview",
-    "Wiki-links with backlink tracking",
-    "Bidirectional GitHub sync",
-    "Voice memo recording and Plaud import",
-    "Offline PWA support",
-    "PIN-based passwordless login",
-    "Family sharing with per-notebook permissions",
-    "Evernote import",
-    "Focus timer, zen mode, reading mode",
-    "Full-text search with highlighting",
-    "Note templates and daily journal",
-    "White-label branding"
+    <?php echo wp_json_encode( __( 'Markdown editing with live preview', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Wiki-links with backlink tracking', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Bidirectional GitHub sync', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Voice memo recording and Plaud import', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Offline PWA support', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'PIN-based passwordless login', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Family sharing with per-notebook permissions', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Evernote import', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Focus timer, zen mode, reading mode', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Full-text search with highlighting', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'Note templates and daily journal', 'noodled' ) ); ?>,
+    <?php echo wp_json_encode( __( 'White-label branding', 'noodled' ) ); ?>
+
   ]
 }
 </script>
@@ -99,8 +101,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.createElement('button');
     b.id = 'noodThemeBtn'; b.className = 'theme-toggle'; b.type = 'button';
-    b.setAttribute('aria-label', 'Toggle dark mode');
-    b.setAttribute('data-tip', 'Switch light / dark');
+    b.setAttribute('aria-label', <?php echo wp_json_encode( __( 'Toggle dark mode', 'noodled' ) ); ?>);
+    b.setAttribute('data-tip', <?php echo wp_json_encode( __( 'Switch light / dark', 'noodled' ) ); ?>);
     b.onclick = window.noodToggleTheme;
     b.textContent = cur() === 'dark' ? '☀︎' : '☾';
     var cta = document.querySelector('.nav-cta');
@@ -832,10 +834,11 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           <polyline points="12 19 5 12 12 5"/>
         </svg>
       </span>
-      Back to the Lab
+      <?php echo esc_html__( 'Back to the Lab', 'noodled' ); ?>
+
     </a>
-    <a href="https://c7.ca" class="c7-brand" target="_blank" rel="noopener noreferrer" aria-label="A product by c-Seven (opens in a new tab)">
-      <span class="c7-brand-label">A product by</span>
+    <a href="https://c7.ca" class="c7-brand" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'A product by c-Seven (opens in a new tab)', 'noodled' ); ?>">
+      <span class="c7-brand-label"><?php echo esc_html__( 'A product by', 'noodled' ); ?></span>
       <img src="https://c7.ca/wp-content/themes/c7/img/c-Seven-logo-white.png" alt="c-Seven" />
     </a>
   </div>
@@ -846,7 +849,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
 
 <!-- ============================ NAV ============================ -->
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Noodled home">
+  <a class="brand" href="#top" aria-label="<?php echo esc_attr__( 'Noodled home', 'noodled' ); ?>">
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
       <path d="M5 19 C5 11, 12 8, 15 13 C17 16, 12 20, 11 16 C10 12, 17 9, 21 13 C24 16, 23 21, 26 19"
             fill="none" stroke="#0078D4" stroke-width="3" stroke-linecap="round"></path>
@@ -854,13 +857,13 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
     noodled
   </a>
   <nav class="nav-links">
-    <a href="#live" data-tip="See the editor type in real time">See it move</a>
-    <a href="#features">What it does</a>
-    <a href="#connect">Links &amp; voice</a>
-    <a href="#honest">The honest bit</a>
+    <a href="#live" data-tip="<?php echo esc_attr__( 'See the editor type in real time', 'noodled' ); ?>"><?php echo esc_html__( 'See it move', 'noodled' ); ?></a>
+    <a href="#features"><?php echo esc_html__( 'What it does', 'noodled' ); ?></a>
+    <a href="#connect"><?php echo esc_html__( 'Links & voice', 'noodled' ); ?></a>
+    <a href="#honest"><?php echo esc_html__( 'The honest bit', 'noodled' ); ?></a>
   </nav>
-  <a class="btn nav-cta" href="#get" data-tip="Request access — we'll email you a login PIN">Get Noodled</a>
-  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false" onclick="noodToggleNav(this)">☰</button>
+  <a class="btn nav-cta" href="#get" data-tip="<?php echo esc_attr__( 'Request access — we\'ll email you a login PIN', 'noodled' ); ?>"><?php echo esc_html__( 'Get a noodle', 'noodled' ); ?></a>
+  <button class="nav-burger" type="button" aria-label="<?php echo esc_attr__( 'Menu', 'noodled' ); ?>" aria-expanded="false" onclick="noodToggleNav(this)">☰</button>
 </header>
 
 <main id="top">
@@ -869,35 +872,35 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <span class="eyebrow hero__eyebrow reveal">A markdown notebook for tangled minds</span>
+        <span class="eyebrow hero__eyebrow reveal"><?php echo esc_html__( 'A markdown notebook for tangled minds', 'noodled' ); ?></span>
         <h1 class="reveal d1">
-          Use your<br />
-          <span class="noodle-word">noodle<svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C40 8, 70 8, 100 16 C130 24, 160 24, 195 16 C225 9, 262 10, 296 17"></path></svg></span>.
+          <?php echo esc_html__( 'Use your', 'noodled' ); ?><br />
+          <span class="noodle-word"><?php echo esc_html__( 'noodle', 'noodled' ); ?><svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C40 8, 70 8, 100 16 C130 24, 160 24, 195 16 C225 9, 262 10, 296 17"></path></svg></span>.
         </h1>
         <p class="hero__sub reveal d2">
-          Noodled is a fast, <b>local-first</b> notes app where your half-baked
-          thoughts get to connect, link up, and actually go somewhere. Plain
-          markdown. Yours forever.
+          <?php echo wp_kses_post( __( 'Noodled is a fast, <b>local-first</b> notes app where your half-baked thoughts get to connect, link up, and actually go somewhere. Plain markdown. Yours forever.', 'noodled' ) ); ?>
+
         </p>
         <div class="hero__cta reveal d2">
-          <a class="btn btn--lg" href="#get" data-tip="Get on the list — it's free">Start noodling — free</a>
-          <a class="btn btn--ghost btn--lg" href="#live" data-tip="Jump to the live editor demo">Watch it work</a>
+          <a class="btn btn--lg" href="#get" data-tip="<?php echo esc_attr__( 'Get on the list — it\'s free', 'noodled' ); ?>"><?php echo esc_html__( 'Start noodling — free', 'noodled' ); ?></a>
+          <a class="btn btn--ghost btn--lg" href="#live" data-tip="<?php echo esc_attr__( 'Jump to the live editor demo', 'noodled' ); ?>"><?php echo esc_html__( 'Watch it work', 'noodled' ); ?></a>
         </div>
         <div class="hero__note reveal d3">
-          <span class="dot"></span> Runs on your own WordPress. No accounts to beg for.
+          <span class="dot"></span> <?php echo esc_html__( 'Runs on your own WordPress. No accounts to beg for.', 'noodled' ); ?>
+
         </div>
       </div>
 
       <div class="hero__stage reveal d2">
         <div class="float-card wiggle" style="--rot:-5deg; top: -9%; left: -12%; width: 196px;">
-          <h4>Half-thoughts</h4>
+          <h4><?php echo esc_html__( 'Half-thoughts', 'noodled' ); ?></h4>
           <div class="bar"></div>
           <div class="bar s"></div>
-          <span class="chip"># later</span>
+          <span class="chip"><?php echo esc_html__( '# later', 'noodled' ); ?></span>
         </div>
         <div class="float-card wiggle slow" style="--rot:6deg; bottom: -6%; right: -9%; width: 190px;">
-          <h4>Voice memo &rarr; text</h4>
-          <p>Plaud dropped a transcript in while you slept.</p>
+          <h4><?php echo esc_html__( 'Voice memo → text', 'noodled' ); ?></h4>
+          <p><?php echo esc_html__( 'Plaud dropped a transcript in while you slept.', 'noodled' ); ?></p>
         </div>
 
         <div class="type-card">
@@ -905,14 +908,14 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
             <span class="tdot" style="background:#ff5f57"></span>
             <span class="tdot" style="background:#febc2e"></span>
             <span class="tdot" style="background:#28c840"></span>
-            <span class="type-card__title" id="heroFile">general / friday-brain-dump.md</span>
+            <span class="type-card__title" id="heroFile"><?php echo esc_html__( 'general / friday-brain-dump.md', 'noodled' ); ?></span>
           </div>
           <div class="type-body" id="heroType"></div>
           <div class="tc-attach" id="heroAttach"></div>
           <div class="type-card__foot">
-            <span><b id="heroWords">0</b> words</span>
-            <span><b id="heroChars">0</b> chars</span>
-            <span style="margin-left:auto">saved &middot; just now</span>
+            <span><b id="heroWords">0</b> <?php echo esc_html__( 'words', 'noodled' ); ?></span>
+            <span><b id="heroChars">0</b> <?php echo esc_html__( 'chars', 'noodled' ); ?></span>
+            <span style="margin-left:auto"><?php echo esc_html__( 'saved · just now', 'noodled' ); ?></span>
           </div>
         </div>
       </div>
@@ -922,11 +925,11 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <!-- ============================ TRUST STRIP ============================ -->
   <section class="trust">
     <div class="wrap trust__inner reveal">
-      <span class="pill">&#x2328;&#xFE0E; <b>Markdown</b> native</span>
-      <span class="pill">&#x2933; <b>Wiki-links</b> built in</span>
-      <span class="pill">&#x27F3; Syncs with <b>GitHub</b></span>
-      <span class="pill">&#x25CD; <b>Offline</b> &amp; installable</span>
-      <span class="pill">&#x2731; Imports <b>Plaud</b> voice notes</span>
+      <span class="pill">&#x2328;&#xFE0E; <?php echo wp_kses_post( __( '<b>Markdown</b> native', 'noodled' ) ); ?></span>
+      <span class="pill">&#x2933; <?php echo wp_kses_post( __( '<b>Wiki-links</b> built in', 'noodled' ) ); ?></span>
+      <span class="pill">&#x27F3; <?php echo wp_kses_post( __( 'Syncs with <b>GitHub</b>', 'noodled' ) ); ?></span>
+      <span class="pill">&#x25CD; <?php echo wp_kses_post( __( '<b>Offline</b> &amp; installable', 'noodled' ) ); ?></span>
+      <span class="pill">&#x2731; <?php echo wp_kses_post( __( 'Imports <b>Plaud</b> voice notes', 'noodled' ) ); ?></span>
     </div>
   </section>
 
@@ -934,14 +937,15 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="live" id="live">
     <div class="wrap">
       <div class="live__head reveal">
-        <span class="eyebrow" style="justify-content:center; display:inline-flex;">The app, live</span>
-        <h2>Watch a thought tidy itself up.</h2>
-        <p>This is the real editor. Type markdown, it renders as you go — checklists tick, tags light up, links connect. No "preview" button to babysit.</p>
+        <span class="eyebrow" style="justify-content:center; display:inline-flex;"><?php echo esc_html__( 'The app, live', 'noodled' ); ?></span>
+        <h2><?php echo esc_html__( 'Watch a thought tidy itself up.', 'noodled' ); ?></h2>
+        <p><?php echo esc_html__( 'This is the real editor. Type markdown, it renders as you go — checklists tick, tags light up, links connect. No "preview" button to babysit.', 'noodled' ); ?></p>
       </div>
 
       <div style="position:relative;" class="reveal d1">
         <div class="live__anno anno-a">
-          types live
+          <?php echo esc_html__( 'types live', 'noodled' ); ?>
+
           <svg width="80" height="46" viewBox="0 0 80 46"><path d="M6 4 C30 6, 60 18, 70 40" fill="none" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round"></path><path d="M62 36 L72 41 L66 31" fill="none" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round"></path></svg>
         </div>
 
@@ -950,52 +954,53 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
             <span class="tb-brand">noodled</span>
             <span class="tb-v">v1.1.16</span>
             <span class="tb-spacer"></span>
-            <span class="tb-chip act">&#x27F3; Synced</span>
-            <span class="tb-chip">Timer</span>
-            <span class="tb-chip">Stats</span>
-            <span class="tb-chip">Zen</span>
+            <span class="tb-chip act">&#x27F3; <?php echo esc_html__( 'Synced', 'noodled' ); ?></span>
+            <span class="tb-chip"><?php echo esc_html__( 'Timer', 'noodled' ); ?></span>
+            <span class="tb-chip"><?php echo esc_html__( 'Stats', 'noodled' ); ?></span>
+            <span class="tb-chip"><?php echo esc_html__( 'Zen', 'noodled' ); ?></span>
           </div>
 
           <aside class="app__rail">
-            <div class="rail-h">Notebooks</div>
-            <div class="rail-item act"><span class="nbk" style="background:#9CC9A1"></span> General <span class="ct">12</span></div>
-            <div class="rail-item"><span class="nbk" style="background:#2E9AA5"></span> Mobile <span class="ct">0</span></div>
-            <div class="rail-item"><span class="nbk" style="background:#F5C242"></span> Plans <span class="ct">4</span></div>
-            <div class="rail-item"><span class="nbk" style="background:#E26E6E"></span> Plaud <span class="ct">15</span></div>
-            <div class="rail-h" style="margin-top:14px">Views</div>
-            <div class="rail-item">&#x2605; Starred</div>
-            <div class="rail-item">&#x2326; Trash</div>
+            <div class="rail-h"><?php echo esc_html__( 'Notebooks', 'noodled' ); ?></div>
+            <div class="rail-item act"><span class="nbk" style="background:#9CC9A1"></span> <?php echo esc_html__( 'General', 'noodled' ); ?> <span class="ct">12</span></div>
+            <div class="rail-item"><span class="nbk" style="background:#2E9AA5"></span> <?php echo esc_html__( 'Mobile', 'noodled' ); ?> <span class="ct">0</span></div>
+            <div class="rail-item"><span class="nbk" style="background:#F5C242"></span> <?php echo esc_html__( 'Plans', 'noodled' ); ?> <span class="ct">4</span></div>
+            <div class="rail-item"><span class="nbk" style="background:#E26E6E"></span> <?php echo esc_html__( 'Plaud', 'noodled' ); ?> <span class="ct">15</span></div>
+            <div class="rail-h" style="margin-top:14px"><?php echo esc_html__( 'Views', 'noodled' ); ?></div>
+            <div class="rail-item">&#x2605; <?php echo esc_html__( 'Starred', 'noodled' ); ?></div>
+            <div class="rail-item">&#x2326; <?php echo esc_html__( 'Trash', 'noodled' ); ?></div>
           </aside>
 
           <div class="app__list">
-            <div class="list-search">Search notes&hellip;</div>
-            <div class="note-row act"><div class="nr-t">Establishing a local test bed</div><div class="nr-m">just now &middot; General</div></div>
-            <div class="note-row"><div class="nr-t">Friday brain-dump</div><div class="nr-m">9m ago &middot; General</div></div>
-            <div class="note-row"><div class="nr-t">QA playbook</div><div class="nr-m">2h ago &middot; Plans</div></div>
-            <div class="note-row"><div class="nr-t">Dropshipping notes</div><div class="nr-m">5h ago &middot; Plans</div></div>
-            <div class="note-row"><div class="nr-t">Standup — voice memo</div><div class="nr-m">yesterday &middot; Plaud</div></div>
+            <div class="list-search"><?php echo esc_html__( 'Search notes…', 'noodled' ); ?></div>
+            <div class="note-row act"><div class="nr-t"><?php echo esc_html__( 'Establishing a local test bed', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( 'just now · General', 'noodled' ); ?></div></div>
+            <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'Friday brain-dump', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( '9m ago · General', 'noodled' ); ?></div></div>
+            <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'QA playbook', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( '2h ago · Plans', 'noodled' ); ?></div></div>
+            <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'Dropshipping notes', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( '5h ago · Plans', 'noodled' ); ?></div></div>
+            <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'Standup — voice memo', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( 'yesterday · Plaud', 'noodled' ); ?></div></div>
           </div>
 
           <div class="app__editor">
             <div class="ed-toolbar">
-              <span class="tool">&bull; List</span><span class="tool">&#x2611; Check</span><span class="tool">H</span>
-              <span class="tool">Source</span><span class="tool">TOC</span><span class="tool">Find</span>
-              <span class="tool">Read</span><span class="tool">Zen</span><span class="tool">&#x23F1; Goal</span><span class="tool">&#x1F399; Mic</span>
+              <span class="tool">&bull; <?php echo esc_html__( 'List', 'noodled' ); ?></span><span class="tool">&#x2611; <?php echo esc_html__( 'Check', 'noodled' ); ?></span><span class="tool">H</span>
+              <span class="tool"><?php echo esc_html__( 'Source', 'noodled' ); ?></span><span class="tool"><?php echo esc_html__( 'TOC', 'noodled' ); ?></span><span class="tool"><?php echo esc_html__( 'Find', 'noodled' ); ?></span>
+              <span class="tool"><?php echo esc_html__( 'Read', 'noodled' ); ?></span><span class="tool"><?php echo esc_html__( 'Zen', 'noodled' ); ?></span><span class="tool">&#x23F1; <?php echo esc_html__( 'Goal', 'noodled' ); ?></span><span class="tool">&#x1F399; <?php echo esc_html__( 'Mic', 'noodled' ); ?></span>
             </div>
-            <h1 class="ed-title" id="edTitle">Establishing a local test bed</h1>
-            <div class="ed-meta">2026-05-30 22:23 &middot; General &middot; auto-saved</div>
+            <h1 class="ed-title" id="edTitle"><?php echo esc_html__( 'Establishing a local test bed', 'noodled' ); ?></h1>
+            <div class="ed-meta"><?php echo esc_html__( '2026-05-30 22:23 · General · auto-saved', 'noodled' ); ?></div>
             <div class="ed-body" id="edType"></div>
             <div class="ed-foot">
-              <span><b id="edWords">0</b> words</span>
-              <span><b id="edChars">0</b> chars</span>
-              <span><b id="edRead">1</b> min read</span>
-              <span style="margin-left:auto">&#x25A2; goal: 250 words</span>
+              <span><b id="edWords">0</b> <?php echo esc_html__( 'words', 'noodled' ); ?></span>
+              <span><b id="edChars">0</b> <?php echo esc_html__( 'chars', 'noodled' ); ?></span>
+              <span><b id="edRead">1</b> <?php echo esc_html__( 'min read', 'noodled' ); ?></span>
+              <span style="margin-left:auto">&#x25A2; <?php echo esc_html__( 'goal: 250 words', 'noodled' ); ?></span>
             </div>
           </div>
         </div>
 
         <div class="live__anno anno-b">
-          links connect notes
+          <?php echo esc_html__( 'links connect notes', 'noodled' ); ?>
+
           <svg width="90" height="40" viewBox="0 0 90 40"><path d="M84 4 C60 8, 30 14, 10 34" fill="none" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round"></path><path d="M18 30 L8 36 L16 24" fill="none" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round"></path></svg>
         </div>
       </div>
@@ -1006,9 +1011,9 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="features" id="features">
     <div class="wrap">
       <div class="features__head reveal">
-        <span class="eyebrow">Things it does</span>
-        <h2>Small app. Surprisingly deep noodle.</h2>
-        <p>Everything below ships in the box — no plugins to chase, no "pro tier" holding your features hostage.</p>
+        <span class="eyebrow"><?php echo esc_html__( 'Things it does', 'noodled' ); ?></span>
+        <h2><?php echo esc_html__( 'Small app. Surprisingly deep noodle.', 'noodled' ); ?></h2>
+        <p><?php echo esc_html__( 'Everything below ships in the box — no plugins to chase, no "pro tier" holding your features hostage.', 'noodled' ); ?></p>
       </div>
 
       <div class="grid">
@@ -1019,12 +1024,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <path d="M37 14 V32"></path><path d="M31 26 L37 33 L43 26"></path>
             </svg>
           </div>
-          <h3>Plain markdown, always</h3>
-          <p>Type <b>#</b>, <b>*</b>, <b>- [ ]</b> and watch it render live. Your notes are just <b>.md files</b> with frontmatter — readable in 50 years, not locked in a database you'll never see.</p>
+          <h3><?php echo esc_html__( 'Plain markdown, always', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Type <b>#</b>, <b>*</b>, <b>- [ ]</b> and watch it render live. Your notes are just <b>.md files</b> with frontmatter — readable in 50 years, not locked in a database you\'ll never see.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card card--wide card--blue reveal d1">
-          <span class="card__tag">the good stuff</span>
+          <span class="card__tag"><?php echo esc_html__( 'the good stuff', 'noodled' ); ?></span>
           <div class="card__ico">
             <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="14" r="6"></circle>
@@ -1034,8 +1039,8 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <path d="M16 12 C24 12, 28 12, 31 12"></path>
             </svg>
           </div>
-          <h3>Wiki-links that make your notes a brain</h3>
-          <p>Wrap anything in <b>[[double brackets]]</b> and it becomes a link. Noodled tracks backlinks, spots broken ones, and can draw the whole tangle as a graph. Ideas stop being islands.</p>
+          <h3><?php echo esc_html__( 'Wiki-links that make your notes a brain', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Wrap anything in <b>[[double brackets]]</b> and it becomes a link. Noodled tracks backlinks, spots broken ones, and can draw the whole tangle as a graph. Ideas stop being islands.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card reveal">
@@ -1046,8 +1051,8 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <circle cx="24" cy="30" r="2.4"></circle>
             </svg>
           </div>
-          <h3>Local-first &amp; private</h3>
-          <p>Notes <i>and</i> attachments live in <b>your</b> database, on <b>your</b> WordPress, behind a passwordless PIN login. Files are served through a private gate — never a public URL — so nobody stumbles onto them.</p>
+          <h3><?php echo esc_html__( 'Local-first & private', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Notes <i>and</i> attachments live in <b>your</b> database, on <b>your</b> WordPress, behind a passwordless PIN login. Files are served through a private gate — never a public URL — so nobody stumbles onto them.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card reveal">
@@ -1057,8 +1062,8 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <path d="M36 28 a13 13 0 0 1 -24 3"></path><path d="M12 40 V31 H21"></path>
             </svg>
           </div>
-          <h3>Everywhere, in lockstep</h3>
-          <p>Two-way <b>GitHub sync</b> keeps the desktop app and the web app identical. Edit on your laptop, pick up on your phone. Pulls quietly every 5 minutes.</p>
+          <h3><?php echo esc_html__( 'Everywhere, in lockstep', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Two-way <b>GitHub sync</b> keeps the desktop app and the web app identical. Edit on your laptop, pick up on your phone. Pulls quietly every 5 minutes.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card reveal d1">
@@ -1072,12 +1077,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <line x1="40" y1="23" x2="40" y2="25"></line>
             </svg>
           </div>
-          <h3>Talk, don't type</h3>
-          <p><b>Dictate</b> straight into a note — tap the mic and your words land at the cursor. Or let <b>Plaud</b> drop transcribed recordings into a notebook while you're busy living.</p>
+          <h3><?php echo esc_html__( 'Talk, don\'t type', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( '<b>Dictate</b> straight into a note — tap the mic and your words land at the cursor. Or let <b>Plaud</b> drop transcribed recordings into a notebook while you\'re busy living.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card card--wide reveal d2">
-          <span class="card__tag">for deep work</span>
+          <span class="card__tag"><?php echo esc_html__( 'for deep work', 'noodled' ); ?></span>
           <div class="card__ico">
             <svg viewBox="0 0 48 48" fill="none" stroke="#0078D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="24" cy="24" r="4"></circle>
@@ -1085,12 +1090,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <circle cx="24" cy="24" r="18"></circle>
             </svg>
           </div>
-          <h3>Zen, typewriter &amp; reading modes</h3>
-          <p>Fade everything but the line you're on. Keep your cursor centered. Or hit reading mode and let the chrome disappear. There's a <b>Pomodoro timer</b> and a word-count goal for the days you need a nudge.</p>
+          <h3><?php echo esc_html__( 'Zen, typewriter & reading modes', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Fade everything but the line you\'re on. Keep your cursor centered. Or hit reading mode and let the chrome disappear. There\'s a <b>Pomodoro timer</b> and a word-count goal for the days you need a nudge.', 'noodled' ) ); ?></p>
           <div class="kbd-row">
-            <span class="kbd"><kbd>Ctrl</kbd><kbd>P</kbd> jump to note</span>
-            <span class="kbd"><kbd>Ctrl</kbd><kbd>J</kbd> daily journal</span>
-            <span class="kbd"><kbd>Ctrl</kbd><kbd>.</kbd> quick capture</span>
+            <span class="kbd"><kbd><?php echo esc_html__( 'Ctrl', 'noodled' ); ?></kbd><kbd>P</kbd> <?php echo esc_html__( 'jump to note', 'noodled' ); ?></span>
+            <span class="kbd"><kbd><?php echo esc_html__( 'Ctrl', 'noodled' ); ?></kbd><kbd>J</kbd> <?php echo esc_html__( 'daily journal', 'noodled' ); ?></span>
+            <span class="kbd"><kbd><?php echo esc_html__( 'Ctrl', 'noodled' ); ?></kbd><kbd>.</kbd> <?php echo esc_html__( 'quick capture', 'noodled' ); ?></span>
           </div>
         </article>
 
@@ -1102,12 +1107,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <path d="M10 33 L20 23 L27 30 L33 25 L38 29"></path>
             </svg>
           </div>
-          <h3>Drop in a photo. Or fifty.</h3>
-          <p>Hit <b>+ Photos</b> and they land in a tidy gallery below your note — tap to open the <b>lightbox</b>, with the camera, date and location read from each shot's <b>EXIF</b>. Every image stays private to you.</p>
+          <h3><?php echo esc_html__( 'Drop in a photo. Or fifty.', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Hit <b>+ Photos</b> and they land in a tidy gallery below your note — tap to open the <b>lightbox</b>, with the camera, date and location read from each shot\'s <b>EXIF</b>. Every image stays private to you.', 'noodled' ) ); ?></p>
         </article>
 
         <article class="card card--wide reveal d1">
-          <span class="card__tag">for the whole house</span>
+          <span class="card__tag"><?php echo esc_html__( 'for the whole house', 'noodled' ); ?></span>
           <div class="card__ico">
             <svg viewBox="0 0 48 48" fill="none" stroke="#0078D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="6"></circle>
@@ -1116,8 +1121,8 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
               <path d="M28 35 a8 8 0 0 1 14 4"></path>
             </svg>
           </div>
-          <h3>A noodle for your people</h3>
-          <p>Invite family with a one-tap email PIN. Share a notebook or a single note, read-only or read-write. Or give someone a <b>drop folder</b> — anything they put there shows up in your account under their name. Perfect for kids, parents, or a shared brain.</p>
+          <h3><?php echo esc_html__( 'A noodle for your people', 'noodled' ); ?></h3>
+          <p><?php echo wp_kses_post( __( 'Invite family with a one-tap email PIN. Share a notebook or a single note, read-only or read-write. Or give someone a <b>drop folder</b> — anything they put there shows up in your account under their name. Perfect for kids, parents, or a shared brain.', 'noodled' ) ); ?></p>
         </article>
       </div>
     </div>
@@ -1127,29 +1132,30 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="tangle" id="connect">
     <div class="wrap tangle__grid">
       <div class="tangle__copy reveal">
-        <span class="eyebrow">Connect the dots</span>
-        <h2>Your thoughts were never a list.</h2>
-        <p>Most apps file ideas into folders and forget them. Noodled lets them link to each other — so the mess in your head becomes a map you can actually walk.</p>
-        <div class="toggle" role="group" aria-label="View mode">
-          <button data-graph="tangle">Raw tangle</button>
-          <button data-graph="graph" class="act">Noodled</button>
+        <span class="eyebrow"><?php echo esc_html__( 'Connect the dots', 'noodled' ); ?></span>
+        <h2><?php echo esc_html__( 'Your thoughts were never a list.', 'noodled' ); ?></h2>
+        <p><?php echo esc_html__( 'Most apps file ideas into folders and forget them. Noodled lets them link to each other — so the mess in your head becomes a map you can actually walk.', 'noodled' ); ?></p>
+        <div class="toggle" role="group" aria-label="<?php echo esc_attr__( 'View mode', 'noodled' ); ?>">
+          <button data-graph="tangle"><?php echo esc_html__( 'Raw tangle', 'noodled' ); ?></button>
+          <button data-graph="graph" class="act"><?php echo esc_html__( 'Noodled', 'noodled' ); ?></button>
         </div>
         <p style="margin-top:18px; font-size:14px; color:var(--slate);">
-          <span class="hand" style="font-size:19px;">psst —</span> drag your brain into shape. Same notes, suddenly navigable.
+          <span class="hand" style="font-size:19px;"><?php echo esc_html__( 'psst —', 'noodled' ); ?></span> <?php echo esc_html__( 'drag your brain into shape. Same notes, suddenly navigable.', 'noodled' ); ?>
+
         </p>
       </div>
 
       <div class="graph-stage reveal d1" id="graphStage">
         <svg aria-hidden="true"></svg>
-        <span class="gnode hub">onboarding flow</span>
-        <span class="gnode">first question</span>
-        <span class="gnode">activation</span>
-        <span class="gnode">empty states</span>
-        <span class="gnode">QA playbook</span>
-        <span class="gnode">voice memo</span>
-        <span class="gnode">#idea</span>
-        <span class="gnode">retention</span>
-        <span class="gnode">Dana's notes</span>
+        <span class="gnode hub"><?php echo esc_html__( 'onboarding flow', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'first question', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'activation', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'empty states', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'QA playbook', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'voice memo', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( '#idea', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'retention', 'noodled' ); ?></span>
+        <span class="gnode"><?php echo esc_html__( 'Dana\'s notes', 'noodled' ); ?></span>
       </div>
     </div>
   </section>
@@ -1158,15 +1164,15 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="honest" id="honest">
     <div class="wrap honest__grid">
       <div class="reveal">
-        <span class="eyebrow">The honest bit</span>
-        <h2>It's your stuff. We mean it.</h2>
-        <p>Look — plenty of note apps are lovely until the company gets bought, the prices climb, and your decade of thinking is hostage behind an export button that "isn't quite ready yet."</p>
-        <p>Noodled is the opposite bet. It's a <b>self-contained plugin</b> that lives on hosting <b>you</b> control. The notes are plain files. If we vanished tomorrow, you'd lose nothing but our company.</p>
+        <span class="eyebrow"><?php echo esc_html__( 'The honest bit', 'noodled' ); ?></span>
+        <h2><?php echo esc_html__( 'It\'s your stuff. We mean it.', 'noodled' ); ?></h2>
+        <p><?php echo esc_html__( 'Look — plenty of note apps are lovely until the company gets bought, the prices climb, and your decade of thinking is hostage behind an export button that "isn\'t quite ready yet."', 'noodled' ); ?></p>
+        <p><?php echo wp_kses_post( __( 'Noodled is the opposite bet. It\'s a <b>self-contained plugin</b> that lives on hosting <b>you</b> control. The notes are plain files. If we vanished tomorrow, you\'d lose nothing but our company.', 'noodled' ) ); ?></p>
         <ul class="honest__list">
-          <li><span class="tick">&#x2713;</span> Plain <b>.md</b> on disk — open them in any editor, ever.</li>
-          <li><span class="tick">&#x2713;</span> Bidirectional GitHub sync — you keep a full version history.</li>
-          <li><span class="tick">&#x2713;</span> Passwordless PIN login, 1-year sessions, family sharing.</li>
-          <li><span class="tick">&#x2713;</span> Installs as a PWA and works offline on the subway.</li>
+          <li><span class="tick">&#x2713;</span> <?php echo wp_kses_post( __( 'Plain <b>.md</b> on disk — open them in any editor, ever.', 'noodled' ) ); ?></li>
+          <li><span class="tick">&#x2713;</span> <?php echo esc_html__( 'Bidirectional GitHub sync — you keep a full version history.', 'noodled' ); ?></li>
+          <li><span class="tick">&#x2713;</span> <?php echo esc_html__( 'Passwordless PIN login, 1-year sessions, family sharing.', 'noodled' ); ?></li>
+          <li><span class="tick">&#x2713;</span> <?php echo esc_html__( 'Installs as a PWA and works offline on the subway.', 'noodled' ); ?></li>
         </ul>
       </div>
 
@@ -1175,20 +1181,20 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           <span class="d" style="background:#ff5f57"></span>
           <span class="d" style="background:#febc2e"></span>
           <span class="d" style="background:#28c840"></span>
-          <span style="color:var(--app-dim); margin-left:6px; font-size:12px;">friday-brain-dump.md</span>
+          <span style="color:var(--app-dim); margin-left:6px; font-size:12px;"><?php echo esc_html__( 'friday-brain-dump.md', 'noodled' ); ?></span>
         </div>
         <span class="c-com">---</span><br />
-        <span class="c-key">title</span>: Friday brain-dump<br />
-        <span class="c-key">created</span>: <span class="c-str">2026-05-30T18:04:00</span><br />
-        <span class="c-key">modified</span>: <span class="c-str">2026-05-30T22:23:00</span><br />
-        <span class="c-key">source</span>: <span class="c-str">noodled-web</span><br />
+        <span class="c-key"><?php echo esc_html__( 'title', 'noodled' ); ?></span><?php echo esc_html__( ': Friday brain-dump', 'noodled' ); ?><br />
+        <span class="c-key"><?php echo esc_html__( 'created', 'noodled' ); ?></span>: <span class="c-str">2026-05-30T18:04:00</span><br />
+        <span class="c-key"><?php echo esc_html__( 'modified', 'noodled' ); ?></span>: <span class="c-str">2026-05-30T22:23:00</span><br />
+        <span class="c-key"><?php echo esc_html__( 'source', 'noodled' ); ?></span>: <span class="c-str"><?php echo esc_html__( 'noodled-web', 'noodled' ); ?></span><br />
         <span class="c-com">---</span><br /><br />
-        <span class="c-fold"># Friday brain-dump</span><br /><br />
-        what if <span class="c-key">[[onboarding flow]]</span> opened<br />
-        with a single question?<br /><br />
-        - [ ] sketch it before standup<br />
-        - [x] tell Dana so she keeps me honest<br /><br />
-        <span class="c-com">#idea #product</span>
+        <span class="c-fold"><?php echo esc_html__( '# Friday brain-dump', 'noodled' ); ?></span><br /><br />
+        <?php echo esc_html__( 'what if', 'noodled' ); ?> <span class="c-key"><?php echo esc_html__( '[[onboarding flow]]', 'noodled' ); ?></span> <?php echo esc_html__( 'opened', 'noodled' ); ?><br />
+        <?php echo esc_html__( 'with a single question?', 'noodled' ); ?><br /><br />
+        <?php echo esc_html__( '- [ ] sketch it before standup', 'noodled' ); ?><br />
+        <?php echo esc_html__( '- [x] tell Dana so she keeps me honest', 'noodled' ); ?><br /><br />
+        <span class="c-com"><?php echo esc_html__( '#idea #product', 'noodled' ); ?></span>
       </div>
     </div>
   </section>
@@ -1208,33 +1214,33 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <section class="faq" id="faq">
     <div class="wrap">
       <div class="reveal" style="text-align:center">
-        <span class="eyebrow">Questions, answered straight</span>
-        <h2>The bits people ask</h2>
+        <span class="eyebrow"><?php echo esc_html__( 'Questions, answered straight', 'noodled' ); ?></span>
+        <h2><?php echo esc_html__( 'The bits people ask', 'noodled' ); ?></h2>
       </div>
       <div class="faq__list reveal d1">
         <details>
-          <summary>Is it actually free?</summary>
-          <div class="faq__a">Yes. The plugin is free to download and use. No seats, no per-note limits, no trial clock. If we ever add a paid tier it'll be for extras — the core stays free and the plugin never disables itself.</div>
+          <summary><?php echo esc_html__( 'Is it actually free?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo esc_html__( 'Yes. The plugin is free to download and use. No seats, no per-note limits, no trial clock. If we ever add a paid tier it\'ll be for extras — the core stays free and the plugin never disables itself.', 'noodled' ); ?></div>
         </details>
         <details>
-          <summary>Where do my notes actually live?</summary>
-          <div class="faq__a">On <b>your</b> WordPress install, as plain <b>.md</b> files (with optional bidirectional GitHub sync). No third-party cloud, no lock-in. If Noodled disappeared tomorrow you'd still have every note in a format any editor can open.</div>
+          <summary><?php echo esc_html__( 'Where do my notes actually live?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo wp_kses_post( __( 'On <b>your</b> WordPress install, as plain <b>.md</b> files (with optional bidirectional GitHub sync). No third-party cloud, no lock-in. If Noodled disappeared tomorrow you\'d still have every note in a format any editor can open.', 'noodled' ) ); ?></div>
         </details>
         <details>
-          <summary>Do I need to be technical to set it up?</summary>
-          <div class="faq__a">If you can install a WordPress plugin, you can run Noodled. Upload the zip, activate, and visit <b>/noodled</b>. There's a first-run setup that walks you through the rest.</div>
+          <summary><?php echo esc_html__( 'Do I need to be technical to set it up?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo wp_kses_post( __( 'If you can install a WordPress plugin, you can run Noodled. Upload the zip, activate, and visit <b>/noodled</b>. There\'s a first-run setup that walks you through the rest.', 'noodled' ) ); ?></div>
         </details>
         <details>
-          <summary>Does it work offline and on my phone?</summary>
-          <div class="faq__a">Both. It installs as a PWA ("Add to home screen"), reads your previously-opened notes offline, and queues any edits to sync the moment you're back online.</div>
+          <summary><?php echo esc_html__( 'Does it work offline and on my phone?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo esc_html__( 'Both. It installs as a PWA ("Add to home screen"), reads your previously-opened notes offline, and queues any edits to sync the moment you\'re back online.', 'noodled' ); ?></div>
         </details>
         <details>
-          <summary>Can my family or team use it too?</summary>
-          <div class="faq__a">Yes — invite people with a one-click PIN email (no passwords). Everyone's notes are private by default; you choose exactly which notebooks or notes to share, and there's no admin "god-view" of other people's notes.</div>
+          <summary><?php echo esc_html__( 'Can my family or team use it too?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo esc_html__( 'Yes — invite people with a one-click PIN email (no passwords). Everyone\'s notes are private by default; you choose exactly which notebooks or notes to share, and there\'s no admin "god-view" of other people\'s notes.', 'noodled' ); ?></div>
         </details>
         <details>
-          <summary>How is this different from Notion or Evernote?</summary>
-          <div class="faq__a">Those are someone else's servers holding your thinking. Noodled is local-first and self-hosted: plain files you own, on infrastructure you control, with the editor power-tools (wiki-links, voice memos, templates, 50+ tools) layered on top — not the other way around.</div>
+          <summary><?php echo esc_html__( 'How is this different from Notion or Evernote?', 'noodled' ); ?></summary>
+          <div class="faq__a"><?php echo esc_html__( 'Those are someone else\'s servers holding your thinking. Noodled is local-first and self-hosted: plain files you own, on infrastructure you control, with the editor power-tools (wiki-links, voice memos, templates, 50+ tools) layered on top — not the other way around.', 'noodled' ); ?></div>
         </details>
       </div>
     </div>
@@ -1243,12 +1249,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   <!-- ============================ FINAL CTA ============================ -->
   <section class="finalcta" id="get">
     <div class="wrap">
-      <span class="eyebrow reveal" style="display:inline-flex; justify-content:center;">Get Noodled</span>
-      <h2 class="reveal d1">Go on.<br /><span class="accent">Use your noodle.</span></h2>
-      <p class="reveal d2">Drop it on your WordPress in a few minutes, log in with a PIN, and start untangling. It's free to run.</p>
+      <span class="eyebrow reveal" style="display:inline-flex; justify-content:center;"><?php echo esc_html__( 'Get a noodle', 'noodled' ); ?></span>
+      <h2 class="reveal d1"><?php echo esc_html__( 'Go on.', 'noodled' ); ?><br /><span class="accent"><?php echo esc_html__( 'Use your noodle.', 'noodled' ); ?></span></h2>
+      <p class="reveal d2"><?php echo esc_html__( 'Request a noodle below. Once you\'re approved, we\'ll email you a login PIN and you can start untangling. It\'s free.', 'noodled' ); ?></p>
       <div class="finalcta__cta reveal d2">
-        <a class="btn btn--lg" href="https://c7.ca/noodled/noodled.zip" id="dl-btn">Download the plugin</a>
-        <a class="btn btn--ghost" href="#live" data-tip="Back to the live editor demo">See it move again</a>
+        <a class="btn btn--lg" href="https://c7.ca/noodled/noodled.zip" id="dl-btn"><?php echo esc_html__( 'Download the plugin', 'noodled' ); ?></a>
+        <a class="btn btn--ghost" href="#live" data-tip="<?php echo esc_attr__( 'Back to the live editor demo', 'noodled' ); ?>"><?php echo esc_html__( 'See it move again', 'noodled' ); ?></a>
       </div>
       <p class="tiny reveal d3" id="dl-note">WordPress 5.9+ &middot; PHP 8+ &middot; MySQL &middot; made in Toronto by <a href="https://c7.ca" style="color:var(--n-blue); text-decoration:none; font-weight:600;">c-Seven</a></p>
     </div>
@@ -1267,33 +1273,33 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           </svg>
           noodled
         </span>
-        <p>A local-first markdown notebook for tangled minds. Use your noodle.</p>
+        <p><?php echo esc_html__( 'A local-first markdown notebook for tangled minds. Use your noodle.', 'noodled' ); ?></p>
       </div>
       <div class="footer__cols">
         <div class="footer__col">
-          <h5>Product</h5>
-          <a href="#features">Features</a>
-          <a href="#live">Live demo</a>
-          <a href="#connect">Wiki-links</a>
-          <a href="#get">Download</a>
+          <h5><?php echo esc_html__( 'Product', 'noodled' ); ?></h5>
+          <a href="#features"><?php echo esc_html__( 'Features', 'noodled' ); ?></a>
+          <a href="#live"><?php echo esc_html__( 'Live demo', 'noodled' ); ?></a>
+          <a href="#connect"><?php echo esc_html__( 'Wiki-links', 'noodled' ); ?></a>
+          <a href="#get"><?php echo esc_html__( 'Get a noodle', 'noodled' ); ?></a>
         </div>
         <div class="footer__col">
-          <h5>Honest</h5>
-          <a href="#honest">Your data</a>
-          <a href="#faq">How sync works</a>
-          <a href="#features">Keyboard shortcuts</a>
+          <h5><?php echo esc_html__( 'Honest', 'noodled' ); ?></h5>
+          <a href="#honest"><?php echo esc_html__( 'Your data', 'noodled' ); ?></a>
+          <a href="#faq"><?php echo esc_html__( 'How sync works', 'noodled' ); ?></a>
+          <a href="#features"><?php echo esc_html__( 'Keyboard shortcuts', 'noodled' ); ?></a>
         </div>
         <div class="footer__col">
           <h5>c-Seven</h5>
           <a href="https://c7.ca">c7.ca</a>
-          <a href="https://c7.ca">Get support</a>
-          <a href="https://c7.ca">Say hi to Simon</a>
+          <a href="https://c7.ca"><?php echo esc_html__( 'Get support', 'noodled' ); ?></a>
+          <a href="https://c7.ca"><?php echo esc_html__( 'Say hi to Simon', 'noodled' ); ?></a>
         </div>
       </div>
     </div>
     <div class="footer__fine">
-      <span>&copy; 2026 c-Seven Media Inc. &middot; High-tech on a human scale.</span>
-      <span><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+      <span>&copy; <?php echo esc_html__( '2026 c-Seven Media Inc. · High-tech on a human scale.', 'noodled' ); ?></span>
+      <span><a href="<?php echo esc_url( add_query_arg( 'noodled_legal', 'privacy', Noodled_App::get_app_url() ) ); ?>"><?php echo esc_html__( 'Privacy', 'noodled' ); ?></a> &nbsp;&middot;&nbsp; <a href="<?php echo esc_url( add_query_arg( 'noodled_legal', 'terms', Noodled_App::get_app_url() ) ); ?>"><?php echo esc_html__( 'Terms', 'noodled' ); ?></a></span>
     </div>
   </div>
 </footer>
@@ -1732,7 +1738,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
     if (btn) {
       btn.href = url;
       btn.setAttribute('download', '');
-      btn.textContent = 'Download v' + version;
+      btn.textContent = <?php echo wp_json_encode( __( 'Download v%s', 'noodled' ) ); ?>.replace('%s', version);
     }
 
     // Keep the demo chrome's version label in step with the real release.

@@ -59,52 +59,66 @@ class Noodled_App {
 		$confirmed = isset( $_GET['confirm'] ) && $_GET['confirm'] === '1'
 			&& isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'noodled_merge_dups' );
 
-		echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
-		echo '<title>noodled — merge duplicate folders</title>';
+		echo '<!doctype html><html ' . get_language_attributes() . '><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+		echo '<title>' . esc_html__( 'noodled — merge duplicate folders', 'noodled' ) . '</title>';
 		echo '<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.5;color:#1a1a1f">';
-		echo '<h2>Merge duplicate folders</h2>';
+		echo '<h2>' . esc_html__( 'Merge duplicate folders', 'noodled' ) . '</h2>';
+		$back_link = '<p><a href="' . $back . '">&larr; ' . esc_html__( 'Back to noodled', 'noodled' ) . '</a></p>';
 
 		if ( $confirmed ) {
 			$done = Noodled_Notebooks::merge_dups( $admin_id );
 			if ( ! $done ) {
-				echo '<p>Nothing to merge.</p>';
+				echo '<p>' . esc_html__( 'Nothing to merge.', 'noodled' ) . '</p>';
 			} else {
-				echo '<p><strong>Done.</strong></p><ul>';
+				echo '<p><strong>' . esc_html__( 'Done.', 'noodled' ) . '</strong></p><ul>';
 				foreach ( $done as $d ) {
-					echo '<li>' . esc_html( sprintf(
-						/* translators: 1: notebook name, 2: number of notes */
-						'%1$s — moved %2$d note(s) into the shared folder%3$s',
-						$d['name'], (int) $d['moved'], $d['owned_deleted'] ? ', removed the empty duplicate' : ''
-					) ) . '</li>';
+					echo '<li>' . esc_html( $d['owned_deleted']
+						? sprintf(
+							/* translators: 1: notebook name, 2: number of notes */
+							__( '%1$s — moved %2$d note(s) into the shared folder, removed the empty duplicate', 'noodled' ),
+							$d['name'], (int) $d['moved']
+						)
+						: sprintf(
+							/* translators: 1: notebook name, 2: number of notes */
+							__( '%1$s — moved %2$d note(s) into the shared folder', 'noodled' ),
+							$d['name'], (int) $d['moved']
+						)
+					) . '</li>';
 				}
 				echo '</ul>';
 			}
-			echo '<p><a href="' . $back . '">&larr; Back to noodled</a></p>';
+			echo $back_link;
 			return;
 		}
 
 		if ( ! $plan ) {
-			echo '<p>No duplicate person-notebooks found. Nothing to do.</p>';
-			echo '<p><a href="' . $back . '">&larr; Back to noodled</a></p>';
+			echo '<p>' . esc_html__( 'No duplicate person-notebooks found. Nothing to do.', 'noodled' ) . '</p>';
+			echo $back_link;
 			return;
 		}
 
-		echo '<p>These notebooks you own share a name with a folder shared back to you. '
-			. 'Merging moves your notes <strong>into the shared folder</strong>, so they become visible to that person. '
-			. 'Review carefully:</p>';
+		echo '<p>' . sprintf(
+			/* translators: %s: bold phrase "into the shared folder" */
+			esc_html__( 'These notebooks you own share a name with a folder shared back to you. Merging moves your notes %s, so they become visible to that person. Review carefully:', 'noodled' ),
+			'<strong>' . esc_html__( 'into the shared folder', 'noodled' ) . '</strong>'
+		) . '</p>';
 		foreach ( $plan as $p ) {
 			echo '<div style="border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin:12px 0">';
 			echo '<strong>' . esc_html( $p['name'] ) . '</strong> — '
-				. esc_html( sprintf( '%d note(s) will move into the shared folder:', count( $p['notes'] ) ) );
+				. esc_html( sprintf(
+					/* translators: %d: number of notes */
+					__( '%d note(s) will move into the shared folder:', 'noodled' ),
+					count( $p['notes'] )
+				) );
 			echo '<ul style="margin:8px 0">';
 			foreach ( $p['notes'] as $note ) {
-				echo '<li>' . esc_html( $note['title'] ?: '(untitled)' ) . '</li>';
+				echo '<li>' . esc_html( $note['title'] ?: __( '(untitled)', 'noodled' ) ) . '</li>';
 			}
 			echo '</ul></div>';
 		}
 		$go = esc_url( wp_nonce_url( add_query_arg( [ 'noodled_admin' => 'merge_dups', 'confirm' => '1' ], self::get_app_url() ), 'noodled_merge_dups' ) );
-		echo '<p style="margin-top:20px"><a href="' . $go . '" style="display:inline-block;background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Merge now</a>'
-			. ' &nbsp; <a href="' . $back . '" style="color:#555">Cancel</a></p>';
+		echo '<p style="margin-top:20px"><a href="' . $go . '" style="display:inline-block;background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">' . esc_html__( 'Merge now', 'noodled' ) . '</a>'
+			. ' &nbsp; <a href="' . $back . '" style="color:#555">' . esc_html__( 'Cancel', 'noodled' ) . '</a></p>';
 	}
 
 	/** Release notes for the running version (from metadata.json), shown once in the "what's new" popup. */
@@ -276,15 +290,13 @@ class Noodled_App {
 		// (you can't otherwise see it once authenticated).
 		if ( isset( $_GET['noodled_preview'] ) && $_GET['noodled_preview'] === 'landing'
 			&& $current_user && ( $current_user['role'] ?? '' ) === 'admin' ) {
-			$landing_file = NOODLED_PATH . 'templates/landing.html';
-			$landing = file_exists( $landing_file ) ? file_get_contents( $landing_file ) : Noodled_Settings::get_landing_html();
+			$landing = self::get_landing_html();
 			if ( $landing ) { self::serve_landing( $landing, true ); exit; }
 		}
 
 		if ( ! $current_user ) {
 			// Check file-based landing page first, then DB upload
-			$landing_file = NOODLED_PATH . 'templates/landing.html';
-			$landing = file_exists( $landing_file ) ? file_get_contents( $landing_file ) : Noodled_Settings::get_landing_html();
+			$landing = self::get_landing_html();
 			if ( $landing ) {
 				self::serve_landing( $landing );
 			} else {
@@ -299,6 +311,20 @@ class Noodled_App {
 	}
 
 	/* ── Landing page with injected login modal ── */
+
+	/**
+	 * The landing page markup: the bundled PHP template (all copy goes through the
+	 * noodled text domain), or the admin-uploaded HTML when the template is absent.
+	 */
+	private static function get_landing_html(): string {
+		$file = NOODLED_PATH . 'templates/landing.php';
+		if ( ! file_exists( $file ) ) {
+			return Noodled_Settings::get_landing_html();
+		}
+		ob_start();
+		include $file;
+		return (string) ob_get_clean();
+	}
 
 	private static function serve_landing( string $html, bool $preview = false ): void {
 		$app_url     = self::get_app_url();
@@ -535,9 +561,14 @@ HTML;
 
 		// Repoint the "See it move again" ghost button label is fine; update the fine-print note
 		// (rename id so the metadata-fetch script no longer overwrites it with download text)
-		$html = preg_replace(
+		$getnoodle_note = '<p class="tiny reveal d3" id="getnoodle-note">' . sprintf(
+			/* translators: %s: link to the c-Seven website */
+			wp_kses_post( __( 'Free &middot; We\'ll email you a login PIN once you\'re approved &middot; made in Toronto by %s', 'noodled' ) ),
+			'<a href="https://c7.ca" style="color:var(--n-blue); text-decoration:none; font-weight:600;">c-Seven</a>'
+		) . '</p>';
+		$html = preg_replace_callback(
 			'/<p class="tiny reveal d3" id="dl-note">.*?<\/p>/s',
-			'<p class="tiny reveal d3" id="getnoodle-note">Free &middot; We\'ll email you a login PIN once you\'re approved &middot; made in Toronto by <a href="https://c7.ca" style="color:var(--n-blue); text-decoration:none; font-weight:600;">c-Seven</a></p>',
+			static function () use ( $getnoodle_note ) { return $getnoodle_note; },
 			$html
 		);
 
