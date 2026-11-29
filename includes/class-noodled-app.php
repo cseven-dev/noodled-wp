@@ -340,7 +340,7 @@ class Noodled_App {
 		// Translatable overlay strings. HTML labels use esc_html/esc_attr; the inline
 		// JS reuses the same esc_js() values so the rendered text and the JS-reset
 		// text stay identical (and all are extractable via these __() calls).
-		$l_signin     = esc_html( sprintf( __( 'Sign in to %s', 'noodled' ), $brand ) );
+		$l_signin     = esc_html( sprintf( /* translators: %s: site brand name */ __( 'Sign in to %s', 'noodled' ), $brand ) );
 		$l_pinsub     = esc_html( __( "We'll send a PIN to your email", 'noodled' ) );
 		$l_continue   = esc_html( __( 'Continue', 'noodled' ) );
 		$l_havepin    = esc_html( __( 'Already have a PIN? Sign in', 'noodled' ) );
@@ -352,7 +352,7 @@ class Noodled_App {
 		$l_signinbtn  = esc_html( __( 'Sign in', 'noodled' ) );
 		$l_newpin     = esc_html( __( 'Need a new PIN?', 'noodled' ) );
 		$l_getnoodle  = esc_html( __( 'Get a noodle', 'noodled' ) );
-		$l_reqsub     = esc_html( sprintf( __( "Request access to %s. We'll email you a login PIN once you're approved.", 'noodled' ), $brand ) );
+		$l_reqsub     = esc_html( sprintf( /* translators: %s: site brand name */ __( "Request access to %s. We'll email you a login PIN once you're approved.", 'noodled' ), $brand ) );
 		$l_reqbtn     = esc_html( __( 'Request a noodle', 'noodled' ) );
 		$l_havelogin  = esc_html( __( 'Already have one? Sign in', 'noodled' ) );
 		$a_email      = esc_attr( __( 'Email address', 'noodled' ) );
@@ -623,7 +623,7 @@ HTML;
 
 		if ( $which === 'terms' ) {
 			$h1    = __( 'Terms of Service', 'noodled' );
-			$intro = sprintf( __( 'By using %s you agree to these terms. Please read them carefully.', 'noodled' ), $brand );
+			$intro = sprintf( /* translators: %s: site brand name */ __( 'By using %s you agree to these terms. Please read them carefully.', 'noodled' ), $brand );
 			$sections = [
 				[ __( 'Your account', 'noodled' ), __( 'You are responsible for keeping your sign-in details secure and for activity that happens under your account. Tell us right away if you think someone else has access to it.', 'noodled' ) ],
 				[ __( 'Acceptable use', 'noodled' ), __( 'Do not use the service to store or share unlawful content, to infringe anyone else\'s rights, or to disrupt the service for other people.', 'noodled' ) ],
@@ -634,7 +634,7 @@ HTML;
 		} else {
 			$which = 'privacy';
 			$h1    = __( 'Privacy Policy', 'noodled' );
-			$intro = sprintf( __( '%s is a private note-taking service. This policy explains what we store and how we use it.', 'noodled' ), $brand );
+			$intro = sprintf( /* translators: %s: site brand name */ __( '%s is a private note-taking service. This policy explains what we store and how we use it.', 'noodled' ), $brand );
 			$sections = [
 				[ __( 'What we store', 'noodled' ), __( 'Your account email and the notes, notebooks, and attachments you create. That content is private to your account by default.', 'noodled' ) ],
 				[ __( 'How we use it', 'noodled' ), __( 'Only to provide the service to you. We do not sell your data or share it with third parties for advertising.', 'noodled' ) ],
@@ -644,11 +644,11 @@ HTML;
 			];
 		}
 
-		$title    = esc_html( sprintf( __( '%1$s — %2$s', 'noodled' ), $h1, $brand ) );
+		$title    = esc_html( sprintf( /* translators: 1: page title, 2: site brand name */ __( '%1$s — %2$s', 'noodled' ), $h1, $brand ) );
 		$h1_esc   = esc_html( $h1 );
 		$intro_esc = esc_html( $intro );
-		$back     = esc_html( sprintf( __( 'Back to %s', 'noodled' ), $brand ) );
-		$copy     = esc_html( sprintf( __( '© %1$s %2$s', 'noodled' ), date_i18n( 'Y' ), $brand ) );
+		$back     = esc_html( sprintf( /* translators: %s: site brand name */ __( 'Back to %s', 'noodled' ), $brand ) );
+		$copy     = esc_html( sprintf( /* translators: 1: current year, 2: site brand name */ __( '© %1$s %2$s', 'noodled' ), date_i18n( 'Y' ), $brand ) );
 		$lang     = esc_attr( get_bloginfo( 'language' ) );
 		$accent_a = esc_attr( $accent );
 

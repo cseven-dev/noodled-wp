@@ -1089,7 +1089,7 @@ class Noodled_REST {
 		// (kept as text — never raw HTML — so a clip can't inject markup).
 		$lines = [];
 		if ( $url !== '' )  $lines[] = '[' . self::clip_line( $title ) . '](' . esc_url_raw( $url ) . ')';
-		$lines[] = '*' . sprintf( __( 'Clipped %s', 'noodled' ), current_time( 'Y-m-d H:i' ) ) . '*';
+		$lines[] = '*' . sprintf( /* translators: %s: date and time the page was clipped */ __( 'Clipped %s', 'noodled' ), current_time( 'Y-m-d H:i' ) ) . '*';
 		if ( $text !== '' ) { $lines[] = ''; $lines[] = sanitize_textarea_field( $text ); }
 		$body = implode( "\n", $lines ) . "\n";
 

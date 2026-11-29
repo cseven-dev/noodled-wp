@@ -7,6 +7,7 @@
  * Author:      Simon
  * License:     GPL-2.0-or-later
  * Text Domain: noodled
+ * Domain Path: /languages
  *
  * @package Noodled
  */

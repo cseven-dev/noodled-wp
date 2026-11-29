@@ -351,7 +351,7 @@ async function handleLogin(e) {
     msg.textContent = '<?php echo esc_js( __( 'Something went wrong. Try again.', 'noodled' ) ); ?>';
     msg.className = 'login-msg error';
     btn.disabled = false;
-    btn.textContent = 'Continue';
+    btn.textContent = '<?php echo esc_js( __( 'Continue', 'noodled' ) ); ?>';
   }
 }
 
@@ -389,7 +389,7 @@ async function handlePin(e) {
     msg.textContent = '<?php echo esc_js( __( 'Something went wrong. Try again.', 'noodled' ) ); ?>';
     msg.className = 'login-msg error';
     btn.disabled = false;
-    btn.textContent = 'Sign in';
+    btn.textContent = '<?php echo esc_js( __( 'Sign in', 'noodled' ) ); ?>';
   }
 }
 

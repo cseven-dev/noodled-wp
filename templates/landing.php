@@ -1738,7 +1738,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
     if (btn) {
       btn.href = url;
       btn.setAttribute('download', '');
-      btn.textContent = <?php echo wp_json_encode( __( 'Download v%s', 'noodled' ) ); ?>.replace('%s', version);
+      btn.textContent = <?php echo wp_json_encode( /* translators: %s: plugin version number */ __( 'Download v%s', 'noodled' ) ); ?>.replace('%s', version);
     }
 
     // Keep the demo chrome's version label in step with the real release.
