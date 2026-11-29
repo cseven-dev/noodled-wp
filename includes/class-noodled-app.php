@@ -340,7 +340,7 @@ class Noodled_App {
 		// Translatable overlay strings. HTML labels use esc_html/esc_attr; the inline
 		// JS reuses the same esc_js() values so the rendered text and the JS-reset
 		// text stay identical (and all are extractable via these __() calls).
-		$l_signin     = esc_html( sprintf( /* translators: %s: site brand name */ __( 'Sign in to %s', 'noodled' ), $brand ) );
+		$l_signin     = esc_html( sprintf( /* translators: %s is the brand name. */ __( 'Sign in to %s', 'noodled' ), $brand ) );
 		$l_pinsub     = esc_html( __( "We'll send a PIN to your email", 'noodled' ) );
 		$l_continue   = esc_html( __( 'Continue', 'noodled' ) );
 		$l_havepin    = esc_html( __( 'Already have a PIN? Sign in', 'noodled' ) );
@@ -662,7 +662,7 @@ HTML;
 			$link = '<a style="color:' . $accent_a . '" href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 			/* translators: %s: contact email address (rendered as a mailto link) */
 			$contact_block = '<p>' . wp_kses(
-				sprintf( __( 'Questions about this policy? Contact us at %s.', 'noodled' ), $link ),
+				sprintf( /* translators: %s: contact email address link */ __( 'Questions about this policy? Contact us at %s.', 'noodled' ), $link ),
 				[ 'a' => [ 'href' => [], 'style' => [] ] ]
 			) . '</p>';
 		}

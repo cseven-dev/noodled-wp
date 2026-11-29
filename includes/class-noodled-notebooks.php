@@ -284,8 +284,8 @@ class Noodled_Notebooks {
 		$first = self::first_name( $admin_name );
 		$share_with = $first ?: __( 'the admin', 'noodled' );
 		$drop_for   = $first ?: __( 'them', 'noodled' );
-		/* translators: 1: recipient name (admin or "the admin"), 2: recipient name (admin or "them"). */
 		$about_body = sprintf(
+			/* translators: 1: recipient name (admin or "the admin"), 2: recipient name (admin or "them"). */
 			__( "\u{1F4E5} Anything you add to **this folder** is automatically shared with %1\$s.\n\nDrop notes here that you'd like %2\$s to see. Your other notebooks stay private.\n", 'noodled' ),
 			$share_with,
 			$drop_for

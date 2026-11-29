@@ -696,7 +696,7 @@ class Noodled_Settings {
 							status.textContent = ' ' + '<?php echo esc_js( __( 'Error:', 'noodled' ) ); ?>' + ' ' + data.error;
 						} else {
 							/* translators: %1$s is notebook count, %2$s is note count */
-							const tpl = '<?php echo esc_js( __( 'Imported %1$s notebooks, %2$s notes', 'noodled' ) ); ?>';
+							const tpl = '<?php echo esc_js( /* translators: 1: number of notebooks, 2: number of notes */ __( 'Imported %1$s notebooks, %2$s notes', 'noodled' ) ); ?>';
 							status.textContent = ' ' + tpl.replace('%1$s', data.notebooks || 0).replace('%2$s', data.notes || 0);
 						}
 					} catch (e) {

@@ -1215,6 +1215,7 @@ class Noodled_REST {
 			return new \WP_REST_Response( [
 				/* translators: 1: configured GitHub owner/org, or "empty"; 2: token state, "missing" or "set" */
 				'error' => sprintf(
+					/* translators: 1: GitHub owner setting, 2: GitHub token setting */
 					__( 'GitHub not configured. Owner: %1$s, Token: %2$s', 'noodled' ),
 					$cfg['github_owner'] ?: __( 'empty', 'noodled' ),
 					empty( $cfg['github_token'] ) ? __( 'missing', 'noodled' ) : __( 'set', 'noodled' )

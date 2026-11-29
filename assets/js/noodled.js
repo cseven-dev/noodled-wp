@@ -403,7 +403,7 @@ async function showShareDialog(nb) {
   el.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
       <div class="modal modal-sm">
-        <h3>${esc(sprintf( /* translators: %s is the notebook name */ __( 'Share "%s"', 'noodled' ), nb.name ))}</h3>
+        <h3>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), nb.name ))}</h3>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">${esc(__( 'Enter their email to grant access', 'noodled' ))}</p>
         <input id="shareEmail" placeholder="${escAttr(__( 'Email address', 'noodled' ))}" aria-label="${escAttr(__( 'Email address to share with', 'noodled' ))}" autofocus>
         <div style="display:flex;gap:8px;margin-bottom:16px">
@@ -436,7 +436,7 @@ async function doShare(notebookId) {
     if (r.error) { msg.textContent = r.error; msg.style.color = 'var(--red)'; }
     else { msg.textContent = __( 'Shared!', 'noodled' ); msg.style.color = 'var(--green)'; renderNotebookShareList(notebookId); }
   } catch (e) {
-    /* translators: %s is the error message */
+    /* translators: %s is the error message, or a list of failed notes with their errors */
     msg.textContent = sprintf( __( 'Failed: %s', 'noodled' ), e.message ); msg.style.color = 'var(--red)';
   }
 }
@@ -466,7 +466,7 @@ function showNoteShareDialog(noteId) {
   el.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
       <div class="modal">
-        <h3>${esc(sprintf( /* translators: %s is the note title */ __( 'Share "%s"', 'noodled' ), title ))}</h3>
+        <h3>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), title ))}</h3>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">${esc(__( 'Give another noodled user access to just this note.', 'noodled' ))}</p>
         <div style="display:flex;gap:8px;align-items:center">
           <input id="nShareEmail" placeholder="${escAttr(__( 'Email address', 'noodled' ))}" aria-label="${escAttr(__( 'Email address to share with', 'noodled' ))}" style="flex:1" autofocus>
@@ -507,7 +507,7 @@ async function doNoteShare(noteId) {
     msg.textContent = __( 'Shared!', 'noodled' ); msg.style.color = 'var(--green)';
     document.getElementById('nShareEmail').value = '';
     renderNoteShareList(noteId);
-  } catch (e) { /* translators: %s is the error message */ msg.textContent = sprintf( __( 'Failed: %s', 'noodled' ), e.message ); msg.style.color = 'var(--red)'; }
+  } catch (e) { /* translators: %s is the error message, or a list of failed notes with their errors */ msg.textContent = sprintf( __( 'Failed: %s', 'noodled' ), e.message ); msg.style.color = 'var(--red)'; }
 }
 
 async function removeNoteShare(noteId, email) {
@@ -533,9 +533,9 @@ async function deleteNotebook(name) {
   }
   const msg = backedUp
     /* translators: %s is the notebook name */
-    ? sprintf( __( 'Delete notebook "%s"? Its notes move to Trash and are removed from the GitHub backup.', 'noodled' ), name )
+    ? sprintf( /* translators: %s: notebook name */ __( 'Delete notebook "%s"? Its notes move to Trash and are removed from the GitHub backup.', 'noodled' ), name )
     /* translators: %s is the notebook name */
-    : sprintf( __( 'Delete notebook "%s"? Its notes move to Trash.', 'noodled' ), name );
+    : sprintf( /* translators: %s: notebook name */ __( 'Delete notebook "%s"? Its notes move to Trash.', 'noodled' ), name );
   if (!(await showConfirm(msg, { danger: true, okLabel: __( 'Delete', 'noodled' ) }))) return;
   await api.delete_notebook(name);
   if (activeNotebook === name) activeNotebook = null;
@@ -1223,7 +1223,7 @@ function emptyListHtml(query) {
   }
   const where = activeNotebook
     /* translators: %s is the notebook name */
-    ? sprintf( __( 'No notes in %s yet', 'noodled' ), activeNotebook )
+    ? sprintf( /* translators: %s: notebook name */ __( 'No notes in %s yet', 'noodled' ), activeNotebook )
     : __( 'No notes yet', 'noodled' );
   return `<div class="empty-state list-empty">
     <div class="empty-icon" aria-hidden="true">${icon('notebook', 'ic-lg')}</div>
@@ -2023,9 +2023,9 @@ async function updateLinksAfterRename(noteId, oldTitle, newTitle) {
   if (!ok && !skipped) return;
   showToast(skipped
     /* translators: %1$d is the number of notes updated, %2$d is the number skipped (changed elsewhere or read-only) */
-    ? sprintf( _n( 'Updated links in %1$d note, skipped %2$d', 'Updated links in %1$d notes, skipped %2$d', ok, 'noodled' ), ok, skipped )
+    ? sprintf( /* translators: 1: number of notes updated, 2: number of notes skipped */ _n( 'Updated links in %1$d note, skipped %2$d', 'Updated links in %1$d notes, skipped %2$d', ok, 'noodled' ), ok, skipped )
     /* translators: %d is the number of notes updated */
-    : sprintf( _n( 'Updated links in %d note', 'Updated links in %d notes', ok, 'noodled' ), ok ));
+    : sprintf( /* translators: %d: number of notes updated */ _n( 'Updated links in %d note', 'Updated links in %d notes', ok, 'noodled' ), ok ));
 }
 
 // A broken [[link]] was clicked: offer to create the missing note.
@@ -3758,7 +3758,7 @@ async function checkBackupStatus() {
   const failed = (s.failed || []).map(f =>
     /* translators: 1: note title, 2: notebook name, 3: error message from GitHub */
     sprintf( __( '%1$s (%2$s): %3$s', 'noodled' ), f.title || __( 'Untitled Note', 'noodled' ), f.notebook || '', f.error || '' ));
-  /* translators: %s: list of failed notes with their errors */
+  /* translators: %s is the error message, or a list of failed notes with their errors */
   if (failed.length) msg += ' ' + sprintf( __( 'Failed: %s', 'noodled' ), failed.join('; ') );
   if (!(await showConfirm(msg, { okLabel: __( 'Retry now', 'noodled' ) }))) return;
   try {
@@ -6826,7 +6826,7 @@ async function _rewriteTag(tag, replacer, doneMsg) {
 }
 async function renameTag(tag) {
   /* translators: %s is the tag name */
-  const next = (await showPrompt(__( 'Rename tag', 'noodled' ), sprintf( __( 'New name for #%s', 'noodled' ), tag ), tag) || '').trim().replace(/^#/, '');
+  const next = (await showPrompt(__( 'Rename tag', 'noodled' ), sprintf( /* translators: %s: tag name */ __( 'New name for #%s', 'noodled' ), tag ), tag) || '').trim().replace(/^#/, '');
   if (!next || next === tag) return;
   const clean = next.replace(/[^\w-]/g, '');
   /* translators: %1$s is the old tag name, %2$s is the new tag name */

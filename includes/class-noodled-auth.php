@@ -514,7 +514,7 @@ class Noodled_Auth {
 		}
 		/* translators: %s is the brand name. */
 		$body    = self::email_p( $intro )
-			. self::email_p( sprintf( esc_html__( 'Open %s to take a look.', 'noodled' ), esc_html( $brand ) ) );
+			. self::email_p( sprintf( /* translators: %s: site brand name */ esc_html__( 'Open %s to take a look.', 'noodled' ), esc_html( $brand ) ) );
 		/* translators: %s is the user's display name. */
 		$greeting = sprintf( __( 'Hi %s,', 'noodled' ), $u['display_name'] );
 		/* translators: %s is the brand name. */
@@ -569,7 +569,7 @@ class Noodled_Auth {
 
 		// Noodled_Notes::create() ensures the 'My Notes' notebook exists owned by
 		// this user, then creates the welcome note inside it.
-		/* translators: %s is the brand name; title of the welcome note. */
+		/* translators: %s is the app/brand name */
 		$note = Noodled_Notes::create( 'My Notes', sprintf( __( 'Welcome to %s', 'noodled' ), $brand ), $body, $user_id );
 		if ( ! empty( $note['id'] ) ) Noodled_Sync::queue_push( (int) $note['id'] ); // only an admin's is backed up
 	}

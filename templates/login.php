@@ -381,7 +381,7 @@ async function handlePin(e) {
       btn.textContent = '<?php echo esc_js( __( 'Sign in', 'noodled' ) ); ?>';
     } else {
       /* translators: %s is the member's name */
-      msg.textContent = '✓ ' + '<?php echo esc_js( __( 'Welcome back, %s!', 'noodled' ) ); ?>'.replace('%s', data.name);
+      msg.textContent = '✓ ' + '<?php echo esc_js( /* translators: %s: the user's name */ __( 'Welcome back, %s!', 'noodled' ) ); ?>'.replace('%s', data.name);
       msg.className = 'login-msg success';
       setTimeout(() => window.location.href = '<?php echo esc_url( Noodled_App::get_app_url() ); ?>' + '?_=' + Date.now(), 500);
     }
