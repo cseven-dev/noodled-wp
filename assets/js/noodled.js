@@ -1917,11 +1917,19 @@ function setupLinkClicks() {
     const a = e.target.closest('a[href]');
     if (a && !a.classList.contains('wikilink')) {
       e.preventDefault();
-      if (/\.html?$/i.test(a.href)) {
-        // Open HTML attachments in the same window (no top bar) — swipe back to return.
-        window.location.href = a.href;
+      // Blocked (href="#" data-href) and in-page links do nothing. Anything else
+      // must pass the renderer's allow-list too: HTML pasted or edited into the
+      // contenteditable body has not been through renderMarkdown.
+      const raw = a.getAttribute('href') || '';
+      if (raw.charAt(0) === '#' || !isSafeNoteUrl(raw)) return;
+      let u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if ((u.protocol === 'http:' || u.protocol === 'https:') && u.origin === location.origin && /\.html?$/i.test(u.href)) {
+        // Our own HTML pages open in the same window (no top bar), swipe back to
+        // return. Note content never navigates the app window anywhere else.
+        window.location.href = u.href;
       } else {
-        window.open(a.href, '_blank', 'noopener');
+        window.open(u.href, '_blank', 'noopener');
       }
     }
   });
@@ -2878,7 +2886,7 @@ function htmlToMarkdown(el) {
       return;
     }
     if (tag === 'P') { lines.push(inlineHtmlToMd(node)); return; }
-    if (tag === 'IMG') { lines.push(`![${node.getAttribute('alt') || ''}](${node.getAttribute('src') || ''})`); return; }
+    if (tag === 'IMG') { lines.push(`![${node.getAttribute('alt') || ''}](${node.getAttribute('data-src') || node.getAttribute('src') || ''})`); return; }
     if (tag === 'TABLE') { tableToMd(node); return; }
     for (const child of node.childNodes) walk(child);
   }
@@ -2931,11 +2939,11 @@ function htmlToMarkdown(el) {
         else if (t === 'A') {
           if (child.classList.contains('wikilink')) result += `[[${inner}]]`;
           else if (/^https?:\/\//.test(inner) && inner === child.getAttribute('href')) result += inner; // bare (autolinked) URL
-          else result += `[${inner}](${child.getAttribute('href') || ''})`;
+          else result += `[${inner}](${child.getAttribute('data-href') || child.getAttribute('href') || ''})`;
         }
         else if (t === 'SPAN') result += inner;
         else if (t === 'BR') result += '\n';
-        else if (t === 'IMG') result += `![${child.getAttribute('alt') || ''}](${child.getAttribute('src') || ''})`;
+        else if (t === 'IMG') result += `![${child.getAttribute('alt') || ''}](${child.getAttribute('data-src') || child.getAttribute('src') || ''})`;
         else result += inner;
       }
     }
@@ -3293,13 +3301,24 @@ function renderMarkdown(text) {
     listStack.push({ type, indent });
   }
   function escLine(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  // Markdown URLs land in href/src attributes — block script-bearing schemes and
-  // escape the quote char so a crafted URL can't break out of the attribute.
-  // (s is already escLine'd, so &/</> are escaped; we only neutralise " here.)
-  function safeUrl(u) {
-    const t = u.trim().replace(/&amp;/g, '&'); // undo escLine for the scheme test
-    if (/^(javascript|vbscript|file|data):/i.test(t) && !/^data:image\//i.test(t)) return '#';
-    return u.trim().replace(/"/g, '&quot;');
+  // Markdown URLs land in href/src attributes. Only allow-listed schemes are
+  // emitted (isSafeNoteUrl); the quote char is escaped so a crafted URL can't
+  // break out of the attribute. (u is already escLine'd, so &/</> are escaped and
+  // the browser decodes no other entity; we only neutralise " here.) A blocked URL
+  // is kept, inert, in data-href / data-src so saving the note does not lose it.
+  function safeUrl(u, image) {
+    const t = u.trim();
+    const seen = t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); // what the browser reads
+    return { ok: isSafeNoteUrl(seen, image), attr: t.replace(/"/g, '&quot;') };
+  }
+  function linkTag(url) {
+    const r = safeUrl(url, false);
+    const href = r.ok ? r.attr : '#" data-href="' + r.attr;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">`;
+  }
+  function imgTag(url, alt) {
+    const r = safeUrl(url, true);
+    return r.ok ? `<img src="${r.attr}" alt="${attrText(alt)}">` : `<img data-src="${r.attr}" alt="${attrText(alt)}">`;
   }
   function attrText(s) { return s.replace(/"/g, '&quot;'); }
   function inlineFormat(s) {
@@ -3311,7 +3330,7 @@ function renderMarkdown(text) {
     const keep = html => '\u0000' + (kept.push(html) - 1) + '\u0000';
     return s
       .replace(/\u0000/g, '')
-      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, url) => keep(`<img src="${safeUrl(url)}" alt="${attrText(alt)}">`))
+      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, url) => keep(imgTag(url, alt)))
       .replace(/\[\[([^\]]+)\]\]/g, (match, title) => {
         // The line is already escLine'd: undo that for the lookup and the attributes;
         // the label is used as is (escaping it again would show &amp;).
@@ -3320,7 +3339,7 @@ function renderMarkdown(text) {
         if (target) return keep(`<a href="#" class="wikilink" title="${escAttr((target.preview || target.title || '').slice(0, 140))}" onclick="event.preventDefault(); selectNote(${target.id})">`) + title + '</a>';
         return keep(`<a href="#" class="wikilink broken" title="${escAttr(sprintf( /* translators: %s: title of the wiki-link target */ __( 'No note named "%s" yet', 'noodled' ), raw ))}" data-title="${escAttr(raw)}" onclick="event.preventDefault(); createLinkedNote(this.dataset.title)">`) + title + '</a>';
       })
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, url) => keep(`<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">`) + `${txt}</a>`)
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, url) => keep(linkTag(url)) + `${txt}</a>`)
       // Autolink bare URLs (not already inside a markdown link's href/text).
       .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (m, pre, url) => `${pre}` + keep(`<a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">`) + `${url}</a>`)
       .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
@@ -3428,6 +3447,21 @@ function renderMarkdown(text) {
 
 // ── UI helpers ──
 function icon(name, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>'; }
+// Allow-list for URLs taken from note content (markdown links and images, clicks
+// in the note body). The browser drops tab/CR/LF anywhere in a URL and leading or
+// trailing control chars and spaces, so "java\tscript:" and "\x01javascript:" are
+// javascript: URLs. Removing every char <= 0x20 and DEL before parsing is at least
+// as strict. Relative paths and #fragments resolve to the page's own http(s)
+// scheme. Images may also be raster data: URIs (not SVG).
+const SAFE_LINK_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
+function isSafeNoteUrl(url, image) {
+  const s = String(url == null ? '' : url).replace(/[\u0000- \u007f]/g, '');
+  if (!s) return false;
+  if (image && /^data:image\/(png|jpe?g|gif|webp|avif|bmp)[;,]/i.test(s)) return true;
+  let u;
+  try { u = new URL(s, location.href); } catch (e) { return false; }
+  return image ? (u.protocol === 'http:' || u.protocol === 'https:') : SAFE_LINK_PROTOCOLS.includes(u.protocol);
+}
 function esc(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function escAttr(s) { return (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -4229,7 +4263,7 @@ document.addEventListener('paste', e => {
   if (/^https?:\/\/\S+$/.test(text.trim())) {
     e.preventDefault();
     const url = text.trim();
-    document.execCommand('insertHTML', false, `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">${url}</a>`);
+    document.execCommand('insertHTML', false, `<a href="${escAttr(url)}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">${esc(url)}</a>`);
     schedSave();
     return;
   }
