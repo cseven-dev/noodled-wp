@@ -365,7 +365,7 @@ function moveNotebookInto(name) {
   /* translators: %s is the notebook name */
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal modal-sm">
-      <h3>${esc(sprintf( __( 'Move "%s" into…', 'noodled' ), nb.label || nb.name ))}</h3>
+      <h3>${esc(sprintf( /* translators: %s: notebook name */ __( 'Move "%s" into…', 'noodled' ), nb.label || nb.name ))}</h3>
       <select id="nbParentSel" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input,#252530);color:var(--text);font-size:16px;margin-bottom:12px">${opts}</select>
       <div class="modal-buttons">
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Cancel', 'noodled' ))}</button>
@@ -1166,8 +1166,8 @@ function renderNoteList() {
   const searching = !!q.trim();
 
   const setCount = (n) => { if (countEl) countEl.textContent = searching
-    ? sprintf( _n( '%d result', '%d results', n, 'noodled' ), n )
-    : sprintf( _n( '%d note', '%d notes', n, 'noodled' ), n ); };
+    ? sprintf( /* translators: %d: number of search results */ _n( '%d result', '%d results', n, 'noodled' ), n )
+    : sprintf( /* translators: %d: number of notes */ _n( '%d note', '%d notes', n, 'noodled' ), n ); };
 
   if (!filteredNotes.length) {
     el.innerHTML = emptyListHtml(q.trim());
@@ -1211,7 +1211,7 @@ function emptyListHtml(query) {
     return `<div class="empty-state list-empty">
       <div class="empty-icon" aria-hidden="true">${icon('search', 'ic-lg')}</div>
       <div class="empty-title">${esc(__( 'No matching notes', 'noodled' ))}</div>
-      <div class="empty-sub">${esc(sprintf( __( 'Nothing matches "%s".', 'noodled' ), query ))}</div>
+      <div class="empty-sub">${esc(sprintf( /* translators: %s: the search query */ __( 'Nothing matches "%s".', 'noodled' ), query ))}</div>
       <button class="btn btn-sm" style="margin-top:12px" onclick="clearSearch()">${esc(__( 'Clear search', 'noodled' ))}</button>
     </div>`;
   }
@@ -1856,6 +1856,7 @@ function renderContent() {
         ? `<textarea id="noteBodyRaw" class="raw-markdown" aria-label="${escAttr(__( 'Note body (Markdown source)', 'noodled' ))}" oninput="schedSave(); updateWordCount()">${escAttr(n.body || '')}</textarea>`
         : `<div class="rendered-content" id="noteBody" contenteditable="true"
                role="textbox" aria-multiline="true" aria-label="${escAttr(__( 'Note body', 'noodled' ))}"
+               data-placeholder="${escAttr(__( 'Start typing…', 'noodled' ))}"
                oninput="schedSave(); updateWordCount()" onkeydown="handleContentKey(event)"
                >${renderMarkdown(n.body)}</div>`
       }
@@ -2475,13 +2476,22 @@ async function unlockCurrentNote() {
 // ── Web clipper: a bookmarklet that posts the current page/selection to the
 // token-authed /clip intake, which files it under a "Web Clips" notebook. ──
 function buildClipBookmarklet(token, endpoint) {
+  // The bookmarklet runs on third-party pages where wp.i18n does not exist, so the
+  // translated messages are baked into its source here as single-quoted literals
+  // ("%" is hex-escaped so the javascript: URL survives percent-decoding).
+  const lit = s => "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n]+/g, ' ').replace(/%/g, '\\x25') + "'";
+  const msgSaved = lit(__( 'Saved to noodled ✓', 'noodled' ));
+  const msgFailed = lit(__( 'Clip failed', 'noodled' ));
+  /* translators: %s: error message returned by the server */
+  const msgFailedWith = lit(__( 'Clip failed: %s', 'noodled' ));
+  const msgOffline = lit(__( 'Clip failed (offline?)', 'noodled' ));
   return "javascript:(function(){var t=document.title||'',u=location.href,s='';"
     + "try{s=window.getSelection?String(window.getSelection()):''}catch(e){}"
     + "var b=new URLSearchParams();b.append('token','" + token + "');"
     + "b.append('title',t);b.append('url',u);b.append('text',s);"
     + "fetch('" + endpoint + "',{method:'POST',body:b}).then(function(r){return r.json().catch(function(){return{ok:r.ok}})})"
-    + ".then(function(j){alert(j&&j.ok?'Saved to noodled ✓':'Clip failed'+(j&&j.error?': '+j.error:''))})"
-    + ".catch(function(){alert('Clip failed (offline?)')})})();";
+    + ".then(function(j){alert(j&&j.ok?" + msgSaved + ":(j&&j.error?" + msgFailedWith + ".replace('%s',function(){return j.error}):" + msgFailed + "))})"
+    + ".catch(function(){alert(" + msgOffline + ")})})();";
 }
 
 function showWebClipper() {
@@ -3308,7 +3318,7 @@ function renderMarkdown(text) {
         const raw = title.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
         const target = findNoteByTitle(raw);
         if (target) return keep(`<a href="#" class="wikilink" title="${escAttr((target.preview || target.title || '').slice(0, 140))}" onclick="event.preventDefault(); selectNote(${target.id})">`) + title + '</a>';
-        return keep(`<a href="#" class="wikilink broken" title="${escAttr(sprintf( __( 'No note named "%s" yet', 'noodled' ), raw ))}" data-title="${escAttr(raw)}" onclick="event.preventDefault(); createLinkedNote(this.dataset.title)">`) + title + '</a>';
+        return keep(`<a href="#" class="wikilink broken" title="${escAttr(sprintf( /* translators: %s: title of the wiki-link target */ __( 'No note named "%s" yet', 'noodled' ), raw ))}" data-title="${escAttr(raw)}" onclick="event.preventDefault(); createLinkedNote(this.dataset.title)">`) + title + '</a>';
       })
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, url) => keep(`<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${escAttr(__( 'Opens in a new tab', 'noodled' ))}">`) + `${txt}</a>`)
       // Autolink bare URLs (not already inside a markdown link's href/text).
@@ -3748,7 +3758,8 @@ async function checkBackupStatus() {
   const failed = (s.failed || []).map(f =>
     /* translators: 1: note title, 2: notebook name, 3: error message from GitHub */
     sprintf( __( '%1$s (%2$s): %3$s', 'noodled' ), f.title || __( 'Untitled Note', 'noodled' ), f.notebook || '', f.error || '' ));
-  if (failed.length) msg += ' ' + __( 'Failed:', 'noodled' ) + ' ' + failed.join('; ');
+  /* translators: %s: list of failed notes with their errors */
+  if (failed.length) msg += ' ' + sprintf( __( 'Failed: %s', 'noodled' ), failed.join('; ') );
   if (!(await showConfirm(msg, { okLabel: __( 'Retry now', 'noodled' ) }))) return;
   try {
     const r = await api.git_push();
@@ -4034,7 +4045,7 @@ async function saveSmartNotebook() {
 async function deleteSmartNotebook(i) {
   const sns = config.smart_notebooks || [];
   if (!sns[i]) return;
-  const ok = await showConfirm(sprintf( __( 'Delete smart notebook "%s"?', 'noodled' ), sns[i].name ));
+  const ok = await showConfirm(sprintf( /* translators: %s: smart notebook name */ __( 'Delete smart notebook "%s"?', 'noodled' ), sns[i].name ));
   if (!ok) return;
   sns.splice(i, 1);
   config.smart_notebooks = sns;
@@ -5118,7 +5129,8 @@ async function recordAudioMemo() {
     const blob = new Blob(_audioChunks, { type });
     setAudioRecUI(false);
     if (!blob.size) return;
-    const name = __( 'Voice memo', 'noodled' ) + ' ' + dateTimeTitle() + '.' + ext;
+    /* translators: %s: date and time the voice memo was recorded */
+    const name = sprintf( __( 'Voice memo %s', 'noodled' ), dateTimeTitle() ) + '.' + ext;
     try { await attachFile(new File([blob], name, { type })); } catch (e) {}
   };
   _audioRec.start();
@@ -6146,8 +6158,8 @@ function showConflict(server, mine) {
   // Keep both: save my version as a new note so nothing is lost, then load theirs.
   el.querySelector('#cfBoth').onclick = async () => {
     el.innerHTML = ''; _conflictOpen = false; _saveFailedId = null;
-    /* translators: appended to a note title when both conflicting versions are kept */
-    const copyTitle = (mine.title || __( 'Untitled', 'noodled' )) + ' ' + __( '(conflict copy)', 'noodled' );
+    /* translators: %s: note title; the copy keeps my version when both conflicting versions are kept */
+    const copyTitle = sprintf( __( '%s (conflict copy)', 'noodled' ), mine.title || __( 'Untitled', 'noodled' ) );
     try { await api.create_note(activeNote.notebook, copyTitle, mine.body); } catch (e) {}
     try { activeNote = await api.get_note(null, server.id); } catch (e) {}
     await loadNotes(); renderContent(); showToast(__( 'Saved both versions', 'noodled' ));
