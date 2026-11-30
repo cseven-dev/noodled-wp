@@ -64,7 +64,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 **What it is:** A WordPress plugin that replicates the noodled desktop note-taking app as a full web version with family sharing.
 
-**Version:** 1.1.161, packaged 2026-11-23 from branch `v1.2-polish-features` (`Version:` header + `NOODLED_VERSION` in `noodled.php`; changelog in `metadata.json`).
+**Version:** 1.1.163, packaged 2026-11-29 from branch `v1.2-polish-features` (`Version:` header + `NOODLED_VERSION` in `noodled.php`; changelog in `metadata.json`).
 
 **Stack:**
 - WordPress plugin (PHP 8.2+)
@@ -88,7 +88,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - `includes/class-noodled-evernote.php` — `.enex` import (per-user from app, plus admin)
 - `includes/class-noodled-auth.php` — PIN login, one-click magic link, branded HTML emails, session management
 - `includes/class-noodled-permissions.php` — per-notebook & per-note read/write access control
-- `includes/class-noodled-plaud.php` — Plaud transcript sync on the web (token in Settings → Sync)
+- `includes/class-noodled-plaud.php` — Plaud transcript sync on the web (token in Settings → Sync); sync and status are owner-only (1.1.163, audit N2)
+- Security 1.1.163: note link/image URLs are allow-listed in `safeUrl` (audit N1, stored XSS), and user 0 never owns an unowned notebook (N3). `package.ps1` no longer copies the lab landing page over templates (`landing.php` is the source)
 - Web push and reminders were removed (`class-noodled-push.php` is gone; git history keeps it). The `noodled_reminders` and `noodled_push_subs` tables (still created by `install()`), the `noodled_vapid` option and their rows are left dormant. The `noodled_push_check` 5-minute cron event keeps its name and now only runs `noodled_run_sync_drain`
 - `includes/class-noodled-webauthn.php` — passkeys / WebAuthn (pure-PHP CBOR decode + openssl ES256 verify; `/auth/passkey/*` routes)
 - `assets/css/noodled.css` — full stylesheet (dark/light theme, 3-column layout, responsive, lightbox, branded ☰ menu dashboard, mobile bottom-nav)
