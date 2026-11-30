@@ -452,7 +452,7 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -
   opacity: .9;
   transform: rotate(var(--rot, 0deg));
 }
-.float-card h4 { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0 0 8px; letter-spacing: 0; }
+.float-card .fc-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0 0 8px; letter-spacing: 0; }
 .float-card p { margin: 0; font-size: 13.5px; color: var(--slate); line-height: 1.5; }
 .float-card .chip {
   display: inline-block; font-size: 11px; font-weight: 600; color: var(--n-blue);
@@ -498,6 +498,10 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -
   100% { transform: perspective(1000px) translateY(0) rotateY(0deg) rotate(-3deg) scale(1); opacity: 1; }
 }
 .type-card__top { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.demo-pause { margin-left: auto; font: inherit; font-size: 10px; line-height: 1; letter-spacing: 1px; color: inherit; background: rgba(128,128,128,.18); border: 1px solid rgba(128,128,128,.35); border-radius: 6px; padding: 5px 8px; cursor: pointer; }
+.demo-pause:hover { background: rgba(128,128,128,.3); }
+.demo-pause:focus-visible { outline: 2px solid var(--n-blue-hi, #2E97F0); outline-offset: 2px; }
+.demo-pause[hidden] { display: none; }
 .type-card__top .tdot { width: 11px; height: 11px; border-radius: 50%; }
 .type-card__title { margin-left: 8px; font-size: 13px; color: var(--slate); font-weight: 600; }
 .type-body { font-size: 16px; line-height: 1.7; min-height: 188px; }
@@ -788,7 +792,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
 .footer__brand .b { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 900; font-size: 24px; color: var(--n-blue-hi); letter-spacing: -.02em; }
 .footer__brand p { margin: 0; color: var(--app-dim); font-size: 14.5px; line-height: 1.6; }
 .footer__cols { margin-left: auto; display: flex; gap: clamp(28px, 5vw, 64px); flex-wrap: wrap; }
-.footer__col h5 { margin: 0 0 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--app-faint); font-weight: 700; }
+.footer__col h2 { font-family: inherit; line-height: inherit; margin: 0 0 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--app-faint); font-weight: 700; }
 .footer__col a { display: block; color: var(--app-dim); text-decoration: none; font-size: 14.5px; margin-bottom: 9px; transition: color .15s; }
 .footer__col a:hover { color: var(--n-blue-hi); }
 .footer__fine { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--app-line); color: var(--app-faint); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -893,13 +897,13 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
 
       <div class="hero__stage reveal d2">
         <div class="float-card wiggle" style="--rot:-5deg; top: -9%; left: -12%; width: 196px;">
-          <h4><?php echo esc_html__( 'Half-thoughts', 'noodled' ); ?></h4>
+          <p class="fc-title"><?php echo esc_html__( 'Half-thoughts', 'noodled' ); ?></p>
           <div class="bar"></div>
           <div class="bar s"></div>
           <span class="chip"><?php echo esc_html__( '# later', 'noodled' ); ?></span>
         </div>
         <div class="float-card wiggle slow" style="--rot:6deg; bottom: -6%; right: -9%; width: 190px;">
-          <h4><?php echo esc_html__( 'Voice memo → text', 'noodled' ); ?></h4>
+          <p class="fc-title"><?php echo esc_html__( 'Voice memo → text', 'noodled' ); ?></p>
           <p><?php echo esc_html__( 'Plaud dropped a transcript in while you slept.', 'noodled' ); ?></p>
         </div>
 
@@ -908,11 +912,12 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
             <span class="tdot" style="background:#ff5f57"></span>
             <span class="tdot" style="background:#febc2e"></span>
             <span class="tdot" style="background:#28c840"></span>
-            <span class="type-card__title" id="heroFile"><?php echo esc_html__( 'general / friday-brain-dump.md', 'noodled' ); ?></span>
+            <span class="type-card__title" id="heroFile" aria-hidden="true"><?php echo esc_html__( 'general / friday-brain-dump.md', 'noodled' ); ?></span>
+            <button type="button" class="demo-pause" data-demo-pause aria-pressed="false" aria-label="<?php echo esc_attr__( 'Pause animation', 'noodled' ); ?>"><span aria-hidden="true">&#10074;&#10074;</span></button>
           </div>
-          <div class="type-body" id="heroType"></div>
-          <div class="tc-attach" id="heroAttach"></div>
-          <div class="type-card__foot">
+          <div class="type-body" id="heroType" aria-hidden="true"></div>
+          <div class="tc-attach" id="heroAttach" aria-hidden="true"></div>
+          <div class="type-card__foot" aria-hidden="true">
             <span><b id="heroWords">0</b> <?php echo esc_html__( 'words', 'noodled' ); ?></span>
             <span><b id="heroChars">0</b> <?php echo esc_html__( 'chars', 'noodled' ); ?></span>
             <span style="margin-left:auto"><?php echo esc_html__( 'saved · just now', 'noodled' ); ?></span>
@@ -951,16 +956,17 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
 
         <div class="app">
           <div class="app__topbar">
-            <span class="tb-brand">noodled</span>
-            <span class="tb-v">v1.1.16</span>
+            <span class="tb-brand" aria-hidden="true">noodled</span>
+            <span class="tb-v" aria-hidden="true">v1.1.16</span>
             <span class="tb-spacer"></span>
-            <span class="tb-chip act">&#x27F3; <?php echo esc_html__( 'Synced', 'noodled' ); ?></span>
-            <span class="tb-chip"><?php echo esc_html__( 'Timer', 'noodled' ); ?></span>
-            <span class="tb-chip"><?php echo esc_html__( 'Stats', 'noodled' ); ?></span>
-            <span class="tb-chip"><?php echo esc_html__( 'Zen', 'noodled' ); ?></span>
+            <span class="tb-chip act" aria-hidden="true">&#x27F3; <?php echo esc_html__( 'Synced', 'noodled' ); ?></span>
+            <span class="tb-chip" aria-hidden="true"><?php echo esc_html__( 'Timer', 'noodled' ); ?></span>
+            <span class="tb-chip" aria-hidden="true"><?php echo esc_html__( 'Stats', 'noodled' ); ?></span>
+            <span class="tb-chip" aria-hidden="true"><?php echo esc_html__( 'Zen', 'noodled' ); ?></span>
+            <button type="button" class="demo-pause" data-demo-pause aria-pressed="false" aria-label="<?php echo esc_attr__( 'Pause animation', 'noodled' ); ?>"><span aria-hidden="true">&#10074;&#10074;</span></button>
           </div>
 
-          <aside class="app__rail">
+          <aside class="app__rail" aria-hidden="true">
             <div class="rail-h"><?php echo esc_html__( 'Notebooks', 'noodled' ); ?></div>
             <div class="rail-item act"><span class="nbk" style="background:#9CC9A1"></span> <?php echo esc_html__( 'General', 'noodled' ); ?> <span class="ct">12</span></div>
             <div class="rail-item"><span class="nbk" style="background:#2E9AA5"></span> <?php echo esc_html__( 'Mobile', 'noodled' ); ?> <span class="ct">0</span></div>
@@ -971,7 +977,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
             <div class="rail-item">&#x2326; <?php echo esc_html__( 'Trash', 'noodled' ); ?></div>
           </aside>
 
-          <div class="app__list">
+          <div class="app__list" aria-hidden="true">
             <div class="list-search"><?php echo esc_html__( 'Search notes…', 'noodled' ); ?></div>
             <div class="note-row act"><div class="nr-t"><?php echo esc_html__( 'Establishing a local test bed', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( 'just now · General', 'noodled' ); ?></div></div>
             <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'Friday brain-dump', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( '9m ago · General', 'noodled' ); ?></div></div>
@@ -980,7 +986,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
             <div class="note-row"><div class="nr-t"><?php echo esc_html__( 'Standup — voice memo', 'noodled' ); ?></div><div class="nr-m"><?php echo esc_html__( 'yesterday · Plaud', 'noodled' ); ?></div></div>
           </div>
 
-          <div class="app__editor">
+          <div class="app__editor" aria-hidden="true">
             <div class="ed-toolbar">
               <span class="tool">&bull; <?php echo esc_html__( 'List', 'noodled' ); ?></span><span class="tool">&#x2611; <?php echo esc_html__( 'Check', 'noodled' ); ?></span><span class="tool">H</span>
               <span class="tool"><?php echo esc_html__( 'Source', 'noodled' ); ?></span><span class="tool"><?php echo esc_html__( 'TOC', 'noodled' ); ?></span><span class="tool"><?php echo esc_html__( 'Find', 'noodled' ); ?></span>
@@ -1136,8 +1142,8 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
         <h2><?php echo esc_html__( 'Your thoughts were never a list.', 'noodled' ); ?></h2>
         <p><?php echo esc_html__( 'Most apps file ideas into folders and forget them. Noodled lets them link to each other — so the mess in your head becomes a map you can actually walk.', 'noodled' ); ?></p>
         <div class="toggle" role="group" aria-label="<?php echo esc_attr__( 'View mode', 'noodled' ); ?>">
-          <button data-graph="tangle"><?php echo esc_html__( 'Raw tangle', 'noodled' ); ?></button>
-          <button data-graph="graph" class="act"><?php echo esc_html__( 'Noodled', 'noodled' ); ?></button>
+          <button type="button" data-graph="tangle" aria-pressed="false"><?php echo esc_html__( 'Raw tangle', 'noodled' ); ?></button>
+          <button type="button" data-graph="graph" class="act" aria-pressed="true"><?php echo esc_html__( 'Noodled', 'noodled' ); ?></button>
         </div>
         <p style="margin-top:18px; font-size:14px; color:var(--slate);">
           <span class="hand" style="font-size:19px;"><?php echo esc_html__( 'psst —', 'noodled' ); ?></span> <?php echo esc_html__( 'drag your brain into shape. Same notes, suddenly navigable.', 'noodled' ); ?>
@@ -1277,20 +1283,20 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
       </div>
       <div class="footer__cols">
         <div class="footer__col">
-          <h5><?php echo esc_html__( 'Product', 'noodled' ); ?></h5>
+          <h2><?php echo esc_html__( 'Product', 'noodled' ); ?></h2>
           <a href="#features"><?php echo esc_html__( 'Features', 'noodled' ); ?></a>
           <a href="#live"><?php echo esc_html__( 'Live demo', 'noodled' ); ?></a>
           <a href="#connect"><?php echo esc_html__( 'Wiki-links', 'noodled' ); ?></a>
           <a href="#get"><?php echo esc_html__( 'Get a noodle', 'noodled' ); ?></a>
         </div>
         <div class="footer__col">
-          <h5><?php echo esc_html__( 'Honest', 'noodled' ); ?></h5>
+          <h2><?php echo esc_html__( 'Honest', 'noodled' ); ?></h2>
           <a href="#honest"><?php echo esc_html__( 'Your data', 'noodled' ); ?></a>
           <a href="#faq"><?php echo esc_html__( 'How sync works', 'noodled' ); ?></a>
           <a href="#features"><?php echo esc_html__( 'Keyboard shortcuts', 'noodled' ); ?></a>
         </div>
         <div class="footer__col">
-          <h5>c-Seven</h5>
+          <h2>c-Seven</h2>
           <a href="https://c7.ca">c7.ca</a>
           <a href="https://c7.ca"><?php echo esc_html__( 'Get support', 'noodled' ); ?></a>
           <a href="https://c7.ca"><?php echo esc_html__( 'Say hi to Simon', 'noodled' ); ?></a>
@@ -1403,6 +1409,26 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
   /* ============================================================
      Typewriter
      ============================================================ */
+  /* Animation pause (WCAG 2.2.2): one shared state for both typing demos. */
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let demoPaused = false;
+  let demoWaiters = [];
+  function later(fn, ms) {
+    setTimeout(() => { if (demoPaused) demoWaiters.push(fn); else fn(); }, ms);
+  }
+  function setDemoPaused(p) {
+    demoPaused = p;
+    document.querySelectorAll("[data-demo-pause]").forEach((b) => {
+      b.setAttribute("aria-pressed", p ? "true" : "false");
+      b.firstElementChild.innerHTML = p ? "&#9654;" : "&#10074;&#10074;";
+    });
+    if (!p) { const w = demoWaiters; demoWaiters = []; w.forEach((f) => f()); }
+  }
+  document.querySelectorAll("[data-demo-pause]").forEach((b) => {
+    if (reducedMotion()) { b.hidden = true; return; }
+    b.addEventListener("click", () => setDemoPaused(!demoPaused));
+  });
+
   function typeHTML(el, html, opts) {
     opts = opts || {};
     const speed = opts.speed || 26;
@@ -1447,7 +1473,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
         if (".!?:".includes(ch)) delay = speed * 7;
         if (ch === ",") delay = speed * 3;
         delay += Math.random() * 22;
-        setTimeout(step, delay);
+        later(step, delay);
       }
       step();
     });
@@ -1528,7 +1554,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           { type: `<h3>Voice memo, while "relaxing"</h3>"Honey, do you have a sec?" Reader: I did not have a sec. The sec became the whole Saturday. It's backlog grooming, but for the garage. <span class="tt">#honeydo</span>` } ] },
     ];
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const sleep = (ms) => new Promise(r => later(r, ms));
     const setCounts = (buf) => { const { w, c } = countWords(buf); if (wc) wc.textContent = w; if (cc) cc.textContent = c; };
 
     function eraseAll(speed) {
@@ -1539,7 +1565,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           if (!txt.length) { body.innerHTML = ""; setCounts(""); return resolve(); }
           body.textContent = txt.slice(0, -1);
           setCounts(body.textContent);
-          setTimeout(step, speed);
+          later(step, speed);
         })();
       });
     }
@@ -1559,7 +1585,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
       await sleep(n.attach ? 4400 : 3700);
     }
 
-    async function cycle() { for (;;) { for (const n of shuffle(NOTES)) await runNote(n); } }
+    async function cycle() { if (reducedMotion()) { await runNote(NOTES[0]); return; } for (;;) { for (const n of shuffle(NOTES)) await runNote(n); } }
     whenVisible(body.closest(".type-card") || body, () => setTimeout(cycle, 400), { ratio: 0.2 });
   }
 
@@ -1601,7 +1627,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           { type: `<h2>Welfare check: the cat</h2><p>The hallway, apparently, requires sprinting. Full speed. Both directions. A thorough audit of the household.</p><div class="li"><span class="bx">\u25A2</span><span>Investigate the <span class="wl">[[3am zoomies]]</span></span></div><p><span class="tg">#cats</span></p>`, speed: 14 } ] },
     ];
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const sleep = (ms) => new Promise(r => later(r, ms));
     const setCounts = (buf) => {
       const { w, c } = countWords(buf);
       if (wc) wc.textContent = w; if (cc) cc.textContent = c;
@@ -1614,7 +1640,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
           const txt = body.textContent || "";
           if (!txt.length) { body.innerHTML = ""; setCounts(""); return resolve(); }
           body.textContent = txt.slice(0, -1); setCounts(body.textContent);
-          setTimeout(step, speed);
+          later(step, speed);
         })();
       });
     }
@@ -1631,7 +1657,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
       await sleep(5200);
     }
     function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-    async function cycle() { for (;;) { for (const n of shuffle(NOTES)) await runNote(n); } }
+    async function cycle() { if (reducedMotion()) { await runNote(NOTES[0]); return; } for (;;) { for (const n of shuffle(NOTES)) await runNote(n); } }
     whenVisible(body.closest(".app") || body, () => setTimeout(cycle, 300), { ratio: 0.18 });
   }
 
@@ -1689,7 +1715,7 @@ html.dark .tc-plaud { color: var(--n-blue-hi); }
     let mode = "graph";
     function set(next) {
       mode = next;
-      buttons.forEach((b) => b.classList.toggle("act", b.dataset.graph === next));
+      buttons.forEach((b) => { b.classList.toggle("act", b.dataset.graph === next); b.setAttribute("aria-pressed", b.dataset.graph === next ? "true" : "false"); });
       place(next === "graph" ? tidy : messy, next === "graph");
     }
     buttons.forEach((b) => b.addEventListener("click", () => set(b.dataset.graph)));

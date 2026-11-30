@@ -366,7 +366,7 @@ function moveNotebookInto(name) {
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal modal-sm">
       <h2>${esc(sprintf( /* translators: %s: notebook name */ __( 'Move "%s" into…', 'noodled' ), nb.label || nb.name ))}</h2>
-      <select id="nbParentSel" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input,#252530);color:var(--text);font-size:16px;margin-bottom:12px">${opts}</select>
+      <select id="nbParentSel" aria-label="${escAttr(__( 'New parent notebook', 'noodled' ))}" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input,#252530);color:var(--text);font-size:16px;margin-bottom:12px">${opts}</select>
       <div class="modal-buttons">
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Cancel', 'noodled' ))}</button>
         <button class="btn btn-sm btn-accent" data-nb="${escAttr(name)}" onclick="doMoveNotebook(this.dataset.nb)">${esc(__( 'Move', 'noodled' ))}</button>
@@ -2291,8 +2291,10 @@ function closeMenuDashboard() {
   if (!c || !c.classList.contains('open')) return;
   c.classList.remove('open');
   document.body.classList.remove('menu-dash-open');
-  document.getElementById('appMenuBtn')?.setAttribute('aria-expanded', 'false');
+  const mBtn = document.getElementById('appMenuBtn');
+  mBtn?.setAttribute('aria-expanded', 'false');
   document.removeEventListener('keydown', menuDashEsc);
+  try { mBtn?.focus(); } catch (e) {}
   setTimeout(() => { if (!c.classList.contains('open')) c.innerHTML = ''; }, 240);
 }
 function menuDashEsc(e) {
@@ -2357,6 +2359,7 @@ function menuDashPick(fn) {
   document.body.classList.remove('menu-dash-open');
   document.getElementById('appMenuBtn')?.setAttribute('aria-expanded', 'false');
   document.removeEventListener('keydown', menuDashEsc);
+  try { document.getElementById('appMenuBtn')?.focus(); } catch (e) {}
   try { if (typeof window[fn] === 'function') window[fn](); } catch (e) {}
 }
 
@@ -2430,9 +2433,9 @@ function promptPassphrase(mode) {
       <h2>${esc(create ? __( 'Set a protection passphrase', 'noodled' ) : __( 'Enter passphrase', 'noodled' ))}</h2>
       ${create ? `<p style="font-size:12px;color:var(--text-muted);line-height:1.5">${esc(__( 'Locked notes are encrypted on your device. If you forget this passphrase, those notes cannot be recovered by anyone, including the site admin.', 'noodled' ))}</p>` : ''}
       ${create ? `<p style="font-size:12px;color:var(--text-muted);line-height:1.5">${esc(__( 'Earlier unlocked versions are removed from version history.', 'noodled' ))}</p>` : ''}
-      <input type="password" id="ppass1" autocomplete="off" style="width:100%;margin-top:8px" placeholder="${escAttr(__( 'Passphrase', 'noodled' ))}">
-      ${create ? `<input type="password" id="ppass2" autocomplete="off" style="width:100%;margin-top:8px" placeholder="${escAttr(__( 'Confirm passphrase', 'noodled' ))}">` : ''}
-      <div id="pperr" style="color:var(--red);font-size:12px;margin-top:6px;min-height:14px"></div>
+      <input type="password" id="ppass1" aria-label="${escAttr(__( 'Passphrase', 'noodled' ))}" autocomplete="${create ? 'new-password' : 'current-password'}" style="width:100%;margin-top:8px" placeholder="${escAttr(__( 'Passphrase', 'noodled' ))}">
+      ${create ? `<input type="password" id="ppass2" aria-label="${escAttr(__( 'Confirm passphrase', 'noodled' ))}" autocomplete="new-password" style="width:100%;margin-top:8px" placeholder="${escAttr(__( 'Confirm passphrase', 'noodled' ))}">` : ''}
+      <div id="pperr" role="alert" style="color:var(--red);font-size:12px;margin-top:6px;min-height:14px"></div>
       <div class="modal-buttons">
         <button class="btn btn-sm" id="ppcancel">${esc(__( 'Cancel', 'noodled' ))}</button>
         <button class="btn btn-sm btn-accent" id="ppok">${esc(create ? __( 'Set', 'noodled' ) : __( 'Unlock', 'noodled' ))}</button>
@@ -2515,7 +2518,7 @@ function showWebClipper() {
       <p style="font-size:13px;line-height:1.5">${esc(__( 'Drag this button to your browser’s bookmarks bar. Then on any web page, click it to save the page (and any text you’ve selected) into your', 'noodled' ))} <strong>Web Clips</strong> ${esc(__( 'notebook.', 'noodled' ))}</p>
       <p style="margin:14px 0"><a id="clipBmLink" class="btn btn-accent" style="text-decoration:none" onclick="event.preventDefault()">✂️ ${esc(__( 'Clip to noodled', 'noodled' ))}</a></p>
       <p style="font-size:12px;color:var(--text-muted)">${esc(__( 'On mobile (no bookmarks bar), copy the code below and make a new bookmark with it as the address:', 'noodled' ))}</p>
-      <textarea id="clipBmCode" readonly spellcheck="false" style="width:100%;height:64px;font-family:monospace;font-size:11px" onclick="this.select()"></textarea>
+      <textarea id="clipBmCode" aria-label="${escAttr(__( 'Bookmarklet code', 'noodled' ))}" readonly spellcheck="false" style="width:100%;height:64px;font-family:monospace;font-size:11px" onclick="this.select()"></textarea>
       <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-top:12px;border-top:1px solid var(--border);padding-top:12px">${esc(__( 'Want a desktop drop folder too? The same token powers the noodled_dropbox watcher — drop a file in the folder and it becomes a note. Run the watcher script on your computer and paste this token into its config.', 'noodled' ))}</p>
       <div style="font-size:12px;line-height:1.5;margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
         <strong>${esc(__( 'iPhone share sheet', 'noodled' ))}</strong>
@@ -5780,8 +5783,19 @@ async function deleteLightboxImage() {
 function lightboxKey(e) {
   const lb = document.getElementById('noodledLightbox');
   if (!lb || lb.style.display === 'none') return;
-  if (e.key === 'Escape') closeLightbox();
-  else if (e.key === 'ArrowLeft') lightboxStep(-1);
+  if (e.key === 'Escape') { closeLightbox(); return; }
+  if (e.key === 'Tab') {
+    const f = [...lb.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null || el === document.activeElement);
+    if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1];
+    if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    return;
+  }
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  if (e.key === 'ArrowLeft') lightboxStep(-1);
   else if (e.key === 'ArrowRight') lightboxStep(1);
 }
 

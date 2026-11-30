@@ -382,6 +382,7 @@ class Noodled_App {
 .n-login-box .sub{color:#b9b9c6;font-size:12px;margin-bottom:20px}
 .n-login-input{width:100%;padding:12px 16px;border:1px solid #2a2a35;border-radius:8px;background:#252530;color:#e8e8ef;font-size:16px;outline:none;margin-bottom:10px;box-sizing:border-box}
 .n-login-input:focus{border-color:{$accent};box-shadow:0 0 0 3px rgba(0,120,212,0.15)}
+.n-login-input:focus-visible{outline:2px solid {$accent};outline-offset:2px}
 .n-login-btn{width:100%;padding:12px;border:none;border-radius:8px;background:{$accent};color:#fff;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.2px;transition:filter 0.15s,transform 0.1s}
 .n-login-btn:hover{filter:brightness(1.1)}
 .n-login-btn:active{transform:scale(0.98)}
@@ -403,7 +404,7 @@ class Noodled_App {
     <div id="nStepEmail">
       <h3 id="nLoginTitle">{$l_signin}</h3>
       <div class="sub">{$l_pinsub}</div>
-      <input class="n-login-input" type="email" id="nEmail" placeholder="you@example.com" aria-label="{$a_email}">
+      <input class="n-login-input" type="email" id="nEmail" placeholder="you@example.com" aria-label="{$a_email}" autocomplete="email">
       <button class="n-login-btn" id="nEmailBtn" onclick="nSendPin()">{$l_continue}</button>
       <button type="button" class="n-login-link" id="nPasskeyBtn" style="display:none" onclick="nPasskey()">&#128272; {$l_passkey}</button>
       <button type="button" class="n-login-link lg" onclick="nGotPin()">{$l_havepin} &rarr;</button>
@@ -411,12 +412,12 @@ class Noodled_App {
     <div id="nStepPin" style="display:none">
       <h3 id="nPinTitle">{$l_enterpin}</h3>
       <div class="sub">{$l_codesub}</div>
-      <input class="n-login-input" type="email" id="nPinEmail" placeholder="you@example.com" aria-label="{$a_email}">
+      <input class="n-login-input" type="email" id="nPinEmail" placeholder="you@example.com" aria-label="{$a_email}" autocomplete="email">
       <input class="n-login-input n-pin-input" type="text" id="nPin" placeholder="000000" aria-label="{$a_pin}" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
       <button class="n-login-btn" id="nPinBtn" onclick="nVerifyPin()">{$l_signinbtn}</button>
       <button type="button" class="n-login-link" onclick="nShowStep('nStepEmail')">{$l_newpin}</button>
     </div>
-    <div class="n-login-msg" id="nLoginMsg"></div>
+    <div class="n-login-msg" id="nLoginMsg" role="status" aria-live="polite"></div>
   </div>
 </div>
 
@@ -435,7 +436,7 @@ function nB64uToBuf(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)
 function nBufToB64u(b){let s='';const a=new Uint8Array(b);for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+\$/,'');}
 async function nPasskey(){const msg=document.getElementById('nLoginMsg');const email=(document.getElementById('nEmail').value||'').trim();try{msg.textContent='{$j_passkeywait}';msg.className='n-login-msg';const o=await(await fetch('{$pk_opts_api}',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:email})})).json();const pub={challenge:nB64uToBuf(o.challenge),rpId:o.rpId,timeout:o.timeout,userVerification:o.userVerification,allowCredentials:(o.allowCredentials||[]).map(function(c){return{type:'public-key',id:nB64uToBuf(c.id)};})};const cred=await navigator.credentials.get({publicKey:pub});const body={handle:o.handle,id:cred.id,clientDataJSON:nBufToB64u(cred.response.clientDataJSON),authenticatorData:nBufToB64u(cred.response.authenticatorData),signature:nBufToB64u(cred.response.signature)};const d=await(await fetch('{$pk_auth_api}',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})).json();if(d&&d.success){msg.innerHTML='&#10003; {$j_welcome}';msg.className='n-login-msg success';setTimeout(function(){window.location.href='{$app_url}'+('{$app_url}'.includes('?')?'&':'?')+'_='+Date.now();},400);}else{msg.textContent=(d&&d.error)||'{$j_passkeyfail}';msg.className='n-login-msg error';}}catch(e){if(e&&e.name==='NotAllowedError'){msg.textContent='';}else{msg.textContent='{$j_passkeyfail}';msg.className='n-login-msg error';}}}
 if(window.PublicKeyCredential){var _pkb=document.getElementById('nPasskeyBtn');if(_pkb)_pkb.style.display='block';}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){const pin=document.getElementById('nStepPin');if(pin&&pin.style.display!=='none')nVerifyPin();else if(document.getElementById('nStepEmail').style.display!=='none')nSendPin()}else if(e.key==='Escape'){const open=document.querySelectorAll('.n-login-overlay.show');if(open.length){open.forEach(o=>o.classList.remove('show'));if(_nLoginReturn){try{_nLoginReturn.focus();}catch(_){}_nLoginReturn=null;}}}});
+document.addEventListener('keydown',e=>{if(e.key==='Tab'){const ov=document.querySelector('.n-login-overlay.show');if(ov){const f=[...ov.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const a=document.activeElement,fi=f[0],la=f[f.length-1];if(!ov.contains(a)){e.preventDefault();fi.focus();}else if(e.shiftKey&&a===fi){e.preventDefault();la.focus();}else if(!e.shiftKey&&a===la){e.preventDefault();fi.focus();}}}}else if(e.key==='Enter'){const pin=document.getElementById('nStepPin');if(pin&&pin.style.display!=='none')nVerifyPin();else if(document.getElementById('nStepEmail').style.display!=='none')nSendPin()}else if(e.key==='Escape'){const open=document.querySelectorAll('.n-login-overlay.show');if(open.length){open.forEach(o=>o.classList.remove('show'));if(_nLoginReturn){try{_nLoginReturn.focus();}catch(_){}_nLoginReturn=null;}}}});
 // Expired one-click link → open login modal, pre-fill the email so they don't retype it.
 (function(){const q=new URLSearchParams(location.search);if(q.get('login')==='expired'){nOpenLogin();const em=q.get('e');if(em){_nEmail=em;const ne=document.getElementById('nEmail');if(ne)ne.value=em;const pe=document.getElementById('nPinEmail');if(pe)pe.value=em;}const m=document.getElementById('nLoginMsg');if(m){m.textContent='{$j_expired}';m.className='n-login-msg error';}}})();
 // Inject login button into page nav (ghost style, left of Get Noodled)
@@ -462,6 +463,7 @@ HTML;
 .ngn-input{flex:1 1 180px;min-width:0;padding:13px 16px;border:1px solid rgba(0,0,0,0.16);border-radius:8px;background:#fff;color:#1A1A1A;font-size:16px;font-family:inherit;outline:none}
 .ngn-input::placeholder{color:#767676}
 .ngn-input:focus{border-color:{$accent};box-shadow:0 0 0 3px rgba(0,120,212,0.16)}
+.ngn-input:focus-visible{outline:2px solid {$accent};outline-offset:2px}
 .ngn-form .btn{flex:0 0 auto}
 .ngn-msg{flex-basis:100%;text-align:center;margin-top:6px;font-size:14px;min-height:20px}
 .ngn-msg.error{color:#b91c1c}
@@ -473,12 +475,12 @@ HTML;
     <div id="nReqForm">
       <h3 id="nReqTitle">{$l_getnoodle}</h3>
       <div class="sub">{$l_reqsub}</div>
-      <input class="n-login-input" type="text" id="nReqName" placeholder="{$a_yourname}" aria-label="{$a_yourname}">
-      <input class="n-login-input" type="email" id="nReqEmail" placeholder="you@example.com" aria-label="{$a_email}">
+      <input class="n-login-input" type="text" id="nReqName" placeholder="{$a_yourname}" aria-label="{$a_yourname}" autocomplete="name">
+      <input class="n-login-input" type="email" id="nReqEmail" placeholder="you@example.com" aria-label="{$a_email}" autocomplete="email">
       <button class="n-login-btn" id="nReqBtn" onclick="nRequestNoodle()">{$l_reqbtn}</button>
       <button type="button" class="n-login-link" onclick="document.getElementById('nReqOverlay').classList.remove('show');document.getElementById('nLoginOverlay').classList.add('show')">{$l_havelogin}</button>
     </div>
-    <div class="n-login-msg" id="nReqMsg"></div>
+    <div class="n-login-msg" id="nReqMsg" role="status" aria-live="polite"></div>
   </div>
 </div>
 <script>
@@ -512,7 +514,7 @@ async function nGetNoodle(e){
   return false;
 }
 (function(){
-  function openReq(e){e.preventDefault();document.getElementById('nReqOverlay').classList.add('show');document.getElementById('nReqName').focus();}
+  function openReq(e){e.preventDefault();if(typeof _nLoginReturn!=='undefined')_nLoginReturn=document.activeElement;document.getElementById('nReqOverlay').classList.add('show');document.getElementById('nReqName').focus();}
   // "Get Noodled" (nav) + hero primary CTA + any .noodled-open-request hook → request modal
   document.querySelectorAll('.nav-cta, .hero__cta a.btn--lg:not(.btn--ghost), .noodled-open-request').forEach(el=>{el.style.cursor='pointer';el.addEventListener('click',openReq);});
 })();
@@ -550,7 +552,7 @@ HTML;
           <input type="text" id="nGetName" class="ngn-input" placeholder="{$a_yourname}" aria-label="{$a_yourname}" autocomplete="name">
           <input type="email" id="nGetEmail" class="ngn-input" placeholder="you@example.com" aria-label="{$a_email}" autocomplete="email" required>
           <button type="submit" class="btn btn--lg" id="nGetBtn">{$l_getnoodle}</button>
-          <div class="ngn-msg" id="nGetMsg"></div>
+          <div class="ngn-msg" id="nGetMsg" role="status" aria-live="polite"></div>
         </form>
 HTML;
 		$html = str_replace(
