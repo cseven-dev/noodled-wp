@@ -135,6 +135,10 @@ body {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: -0.5px;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  line-height: inherit;
 }
 
 .toolbar .logo-version {
@@ -656,7 +660,7 @@ body {
   .clog-row { flex-direction: column; gap: 1px; }
 }
 
-.modal h3 { font-size: var(--font-lg); color: var(--text-bright); margin-bottom: var(--sp-3); }
+.modal h2, .modal h3 { font-size: var(--font-lg); color: var(--text-bright); margin-bottom: var(--sp-3); }
 .modal input {
   width: 100%;
   padding: 10px 12px;
@@ -2077,6 +2081,9 @@ body.editor-serif .rendered-content, body.editor-serif .raw-markdown { font-fami
   box-shadow: 0 0 0 var(--focus-width) var(--focus-color);
   border-color: var(--focus-color);
 }
+
+/* Fields that reset outline: a visible accent outline on keyboard focus (WCAG 2.4.7 / 1.4.11). */
+.modal input:focus-visible, .md-filter:focus-visible, .lb-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Screen-reader-only text + skip link (WCAG 1.3.1 / 2.4.1). */
 .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

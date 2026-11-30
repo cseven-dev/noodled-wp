@@ -103,6 +103,7 @@ body::before {
   color: var(--text-bright);
   letter-spacing: -1.5px;
   line-height: 1;
+  margin-top: 0;
   margin-bottom: 12px;
 }
 
@@ -156,6 +157,11 @@ body::before {
 .login-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.login-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .login-input::placeholder { color: var(--text-muted); }
@@ -240,9 +246,9 @@ body::before {
 </head>
 <body>
 
-<div class="login-wrapper">
+<main class="login-wrapper">
   <div class="brand">
-    <div class="brand-logo"><?php echo esc_html( Noodled_Settings::get_brand_name() ); ?></div>
+    <h1 class="brand-logo"><?php echo esc_html( Noodled_Settings::get_brand_name() ); ?></h1>
     <div class="brand-tagline"><?php echo esc_html( Noodled_Settings::get_brand_tagline() ); ?></div>
   </div>
 
@@ -251,7 +257,7 @@ body::before {
       <div class="card-title"><?php esc_html_e( 'Sign in', 'noodled' ); ?></div>
       <div class="card-sub"><?php esc_html_e( "We'll send a PIN to your email", 'noodled' ); ?></div>
       <form onsubmit="handleLogin(event)">
-        <input class="login-input" type="email" id="emailInput" placeholder="<?php esc_attr_e( 'you@example.com', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" required autofocus>
+        <input class="login-input" type="email" id="emailInput" placeholder="<?php esc_attr_e( 'you@example.com', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" autocomplete="email" required autofocus>
         <button class="login-btn" type="submit" id="loginBtn"><?php esc_html_e( 'Continue', 'noodled' ); ?></button>
       </form>
     </div>
@@ -285,8 +291,8 @@ body::before {
       <div class="card-title"><?php esc_html_e( 'Create account', 'noodled' ); ?></div>
       <div class="card-sub"><?php esc_html_e( 'Enter your details to get started', 'noodled' ); ?></div>
       <form onsubmit="handleRegister(event)">
-        <input class="login-input" type="text" id="regName" placeholder="<?php esc_attr_e( 'Your name', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Your name', 'noodled' ); ?>" required>
-        <input class="login-input" type="email" id="regEmail" placeholder="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" required>
+        <input class="login-input" type="text" id="regName" placeholder="<?php esc_attr_e( 'Your name', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Your name', 'noodled' ); ?>" autocomplete="name" required>
+        <input class="login-input" type="email" id="regEmail" placeholder="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Email address', 'noodled' ); ?>" autocomplete="email" required>
         <button class="login-btn" type="submit" id="regBtn"><?php esc_html_e( 'Create account', 'noodled' ); ?></button>
       </form>
       <div style="margin-top:12px;text-align:center">
@@ -310,7 +316,7 @@ body::before {
       <div class="feature-text"><?php esc_html_e( 'Syncs with desktop app', 'noodled' ); ?></div>
     </div>
   </div>
-</div>
+</main>
 
 <div class="login-footer"><?php echo esc_html( Noodled_Settings::get_brand_name() ); ?> v<?php echo NOODLED_VERSION; ?></div>
 

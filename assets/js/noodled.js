@@ -365,7 +365,7 @@ function moveNotebookInto(name) {
   /* translators: %s is the notebook name */
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal modal-sm">
-      <h3>${esc(sprintf( /* translators: %s: notebook name */ __( 'Move "%s" into…', 'noodled' ), nb.label || nb.name ))}</h3>
+      <h2>${esc(sprintf( /* translators: %s: notebook name */ __( 'Move "%s" into…', 'noodled' ), nb.label || nb.name ))}</h2>
       <select id="nbParentSel" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input,#252530);color:var(--text);font-size:16px;margin-bottom:12px">${opts}</select>
       <div class="modal-buttons">
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Cancel', 'noodled' ))}</button>
@@ -403,7 +403,7 @@ async function showShareDialog(nb) {
   el.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
       <div class="modal modal-sm">
-        <h3>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), nb.name ))}</h3>
+        <h2>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), nb.name ))}</h2>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">${esc(__( 'Enter their email to grant access', 'noodled' ))}</p>
         <input id="shareEmail" placeholder="${escAttr(__( 'Email address', 'noodled' ))}" aria-label="${escAttr(__( 'Email address to share with', 'noodled' ))}" autofocus>
         <div style="display:flex;gap:8px;margin-bottom:16px">
@@ -466,7 +466,7 @@ function showNoteShareDialog(noteId) {
   el.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
       <div class="modal">
-        <h3>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), title ))}</h3>
+        <h2>${esc(sprintf( /* translators: %s is the name of the notebook or note being shared */ __( 'Share "%s"', 'noodled' ), title ))}</h2>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">${esc(__( 'Give another noodled user access to just this note.', 'noodled' ))}</p>
         <div style="display:flex;gap:8px;align-items:center">
           <input id="nShareEmail" placeholder="${escAttr(__( 'Email address', 'noodled' ))}" aria-label="${escAttr(__( 'Email address to share with', 'noodled' ))}" style="flex:1" autofocus>
@@ -567,7 +567,7 @@ function showWhatsNew(v) {
   const title = sprintf( __( "What's new in v%s", 'noodled' ), v );
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
-      <h3 id="wnTitle">${esc(title)}</h3>
+      <h2 id="wnTitle">${esc(title)}</h2>
       <div class="whats-new" style="max-height:60vh;overflow-y:auto;font-size:14px;line-height:1.5">${notes}</div>
       <div class="modal-buttons">
         <button class="btn btn-accent" id="wnClose" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Got it', 'noodled' ))}</button>
@@ -603,7 +603,7 @@ function maybeOnboarding() {
     localStorage.setItem('noodled_onboarded', '1');
     const brand = (typeof noodledConfig !== 'undefined' && noodledConfig.brandName) || 'noodled';
     el.innerHTML = `<div class="modal-overlay"><div class="modal onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle">
-      <h3 id="obTitle">${esc(sprintf( /* translators: %s is the app/brand name */ __( 'Welcome to %s', 'noodled' ), brand ))}</h3>
+      <h2 id="obTitle">${esc(sprintf( /* translators: %s is the app/brand name */ __( 'Welcome to %s', 'noodled' ), brand ))}</h2>
       <p style="font-size:13px;color:var(--text-muted);line-height:1.5">${esc(__( "A few places to know, then you're off:", 'noodled' ))}</p>
       <ul class="onboard-tips">
         <li><span aria-hidden="true">${icon('plus')}</span> ${esc(__( 'The + button — new note, photo, voice note, or location', 'noodled' ))}</li>
@@ -816,7 +816,7 @@ let searchScope = 'notebook';
 function toggleSearchScope() {
   searchScope = searchScope === 'notebook' ? 'all' : 'notebook';
   const btn = document.getElementById('searchScopeBtn');
-  if (btn) { btn.textContent = searchScope === 'all' ? __( 'All', 'noodled' ) : __( 'Here', 'noodled' ); btn.classList.toggle('on', searchScope === 'all'); }
+  if (btn) { btn.textContent = searchScope === 'all' ? __( 'All', 'noodled' ) : _x( 'Here', 'search scope: the current notebook only', 'noodled' ); btn.classList.toggle('on', searchScope === 'all'); }
   filterNotes();
 }
 
@@ -1064,7 +1064,7 @@ function noteDrop(e, notebookName) {
 function setNotebookColor(name) {
   const el = document.getElementById('modalContainer');
   const sw = nbColors.concat(['#64748b']).map(c => `<button class="nbc-sw" style="background:${c}" data-nb="${escAttr(name)}" data-color="${c}" onclick="applyNbColor(this.dataset.nb, this.dataset.color)" aria-label="${escAttr(c)}"></button>`).join('');
-  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}"><div class="modal"><h3>${esc(__( 'Notebook color', 'noodled' ))}</h3><div class="nbc-grid">${sw}</div><div class="modal-buttons"><button class="btn btn-sm" data-nb="${escAttr(name)}" onclick="applyNbColor(this.dataset.nb, '')">${esc(__( 'Reset', 'noodled' ))}</button><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
+  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}"><div class="modal"><h2>${esc(__( 'Notebook color', 'noodled' ))}</h2><div class="nbc-grid">${sw}</div><div class="modal-buttons"><button class="btn btn-sm" data-nb="${escAttr(name)}" onclick="applyNbColor(this.dataset.nb, '')">${esc(__( 'Reset', 'noodled' ))}</button><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
 }
 function applyNbColor(name, color) {
   const nb = notebooks.find(n => n.name === name); if (nb) nb.color = color;
@@ -1075,7 +1075,7 @@ function applyNbColor(name, color) {
 
 function cycleSort() {
   const modes = ['modified', 'created', 'alpha'];
-  const labels = { modified: __( 'Modified', 'noodled' ), created: __( 'Created', 'noodled' ), alpha: __( 'A-Z', 'noodled' ) };
+  const labels = { modified: _x( 'Modified', 'sort order: by modified date', 'noodled' ), created: __( 'Created', 'noodled' ), alpha: __( 'A-Z', 'noodled' ) };
   sortMode = modes[(modes.indexOf(sortMode) + 1) % modes.length];
   document.getElementById('sortBtn').textContent = labels[sortMode];
   filterNotes();
@@ -2427,7 +2427,7 @@ function promptPassphrase(mode) {
     if (!el) { resolve(null); return; }
     const create = mode === 'create';
     el.innerHTML = `<div class="modal-overlay"><div class="modal modal-sm">
-      <h3>${esc(create ? __( 'Set a protection passphrase', 'noodled' ) : __( 'Enter passphrase', 'noodled' ))}</h3>
+      <h2>${esc(create ? __( 'Set a protection passphrase', 'noodled' ) : __( 'Enter passphrase', 'noodled' ))}</h2>
       ${create ? `<p style="font-size:12px;color:var(--text-muted);line-height:1.5">${esc(__( 'Locked notes are encrypted on your device. If you forget this passphrase, those notes cannot be recovered by anyone, including the site admin.', 'noodled' ))}</p>` : ''}
       ${create ? `<p style="font-size:12px;color:var(--text-muted);line-height:1.5">${esc(__( 'Earlier unlocked versions are removed from version history.', 'noodled' ))}</p>` : ''}
       <input type="password" id="ppass1" autocomplete="off" style="width:100%;margin-top:8px" placeholder="${escAttr(__( 'Passphrase', 'noodled' ))}">
@@ -2505,13 +2505,13 @@ function buildClipBookmarklet(token, endpoint) {
 function showWebClipper() {
   const el = document.getElementById('modalContainer');
   if (!el) return;
-  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''"><div class="modal"><h3>${esc(__( 'Web clipper', 'noodled' ))}</h3><p style="font-size:13px;color:var(--text-muted)">${esc(__( 'Loading…', 'noodled' ))}</p></div></div>`;
+  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''"><div class="modal"><h2>${esc(__( 'Web clipper', 'noodled' ))}</h2><p style="font-size:13px;color:var(--text-muted)">${esc(__( 'Loading…', 'noodled' ))}</p></div></div>`;
   api.clip_setup().then(cfg => {
     const bm = buildClipBookmarklet(cfg.token, cfg.endpoint);
     const modal = el.querySelector('.modal');
     if (!modal) return;
     modal.innerHTML = `
-      <h3>${esc(__( 'Web clipper', 'noodled' ))}</h3>
+      <h2>${esc(__( 'Web clipper', 'noodled' ))}</h2>
       <p style="font-size:13px;line-height:1.5">${esc(__( 'Drag this button to your browser’s bookmarks bar. Then on any web page, click it to save the page (and any text you’ve selected) into your', 'noodled' ))} <strong>Web Clips</strong> ${esc(__( 'notebook.', 'noodled' ))}</p>
       <p style="margin:14px 0"><a id="clipBmLink" class="btn btn-accent" style="text-decoration:none" onclick="event.preventDefault()">✂️ ${esc(__( 'Clip to noodled', 'noodled' ))}</a></p>
       <p style="font-size:12px;color:var(--text-muted)">${esc(__( 'On mobile (no bookmarks bar), copy the code below and make a new bookmark with it as the address:', 'noodled' ))}</p>
@@ -2543,7 +2543,7 @@ function showWebClipper() {
     const it = modal.querySelector('#clipIosToken'); if (it) it.value = cfg.token || '';
   }).catch(() => {
     const modal = el.querySelector('.modal');
-    if (modal) modal.innerHTML = `<h3>${esc(__( 'Web clipper', 'noodled' ))}</h3><p>${esc(__( 'Could not load the clipper. Try again.', 'noodled' ))}</p><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div>`;
+    if (modal) modal.innerHTML = `<h2>${esc(__( 'Web clipper', 'noodled' ))}</h2><p>${esc(__( 'Could not load the clipper. Try again.', 'noodled' ))}</p><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div>`;
   });
 }
 
@@ -2628,7 +2628,7 @@ function showCaptainsLog() {
   ).join('');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
     <div class="modal modal-lg clog-modal">
-      <h3 class="clog-title">🚀🍜 ${esc(sprintf( /* translators: %s is the brand name */ __( "%s — Captain's Log", 'noodled' ), brand ))}</h3>
+      <h2 class="clog-title">🚀🍜 ${esc(sprintf( /* translators: %s is the brand name */ __( "%s — Captain's Log", 'noodled' ), brand ))}</h2>
       <p class="clog-sub">${esc(sprintf( /* translators: %s is the version number */ __( "Captain's Log, Stardate %s. The voyage so far: 150-plus releases in under a fortnight, not one of them sober about ramen.", 'noodled' ), ver ))}</p>
       <div class="clog-scroll">
         ${eras}
@@ -3141,7 +3141,7 @@ function manageUsers() {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
     <div class="modal modal-lg mu-modal">
-      <h3>${esc(__( 'People', 'noodled' ))}</h3>
+      <h2>${esc(__( 'People', 'noodled' ))}</h2>
       <div id="muBody" style="max-height:64vh;overflow:auto;margin-top:8px">${esc(__( 'Loading…', 'noodled' ))}</div>
       <div class="modal-buttons">
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button>
@@ -3273,7 +3273,7 @@ function handleGlobalKey(e) {
 // ── Shortcuts help ──
 function showShortcutsHelp() {
   const el = document.getElementById('modalContainer');
-  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}"><div class="modal modal-sm"><h3>${esc(__( 'Keyboard Shortcuts', 'noodled' ))}</h3><div class="shortcuts-grid"><kbd>Ctrl+N</kbd> <span>${esc(__( 'New note', 'noodled' ))}</span><kbd>Ctrl+S</kbd> <span>${esc(__( 'Force save', 'noodled' ))}</span><kbd>Ctrl+P</kbd> <span>${esc(__( 'Quick open', 'noodled' ))}</span><kbd>Ctrl+Shift+F</kbd> <span>${esc(__( 'Focus search', 'noodled' ))}</span><kbd>Ctrl+B</kbd> <span>${esc(__( 'Bold', 'noodled' ))}</span><kbd>Ctrl+I</kbd> <span>${esc(__( 'Italic', 'noodled' ))}</span><kbd>?</kbd> <span>${esc(__( 'This help', 'noodled' ))}</span></div><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
+  el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}"><div class="modal modal-sm"><h2>${esc(__( 'Keyboard Shortcuts', 'noodled' ))}</h2><div class="shortcuts-grid"><kbd>Ctrl+N</kbd> <span>${esc(__( 'New note', 'noodled' ))}</span><kbd>Ctrl+S</kbd> <span>${esc(__( 'Force save', 'noodled' ))}</span><kbd>Ctrl+P</kbd> <span>${esc(__( 'Quick open', 'noodled' ))}</span><kbd>Ctrl+Shift+F</kbd> <span>${esc(__( 'Focus search', 'noodled' ))}</span><kbd>Ctrl+B</kbd> <span>${esc(__( 'Bold', 'noodled' ))}</span><kbd>Ctrl+I</kbd> <span>${esc(__( 'Italic', 'noodled' ))}</span><kbd>?</kbd> <span>${esc(__( 'This help', 'noodled' ))}</span></div><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
 }
 
 // ── Markdown renderer ──
@@ -3528,7 +3528,7 @@ function setStatus(msg) {
 function showPrompt(title, label, defaultVal = '') {
   return new Promise(resolve => {
     const el = document.getElementById('modalContainer');
-    el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';resolve_modal(null);}"><div class="modal modal-sm"><h3>${esc(title)}</h3><label for="modalInput" style="font-size:12px;color:var(--text-muted)">${esc(label)}</label><input id="modalInput" value="${escAttr(defaultVal)}" autofocus><div class="modal-buttons"><button class="btn btn-sm" onclick="resolve_modal(null)">${esc(__( 'Cancel', 'noodled' ))}</button><button class="btn btn-sm btn-accent" onclick="resolve_modal(document.getElementById('modalInput').value)">${esc(__( 'OK', 'noodled' ))}</button></div></div></div>`;
+    el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';resolve_modal(null);}"><div class="modal modal-sm"><h2>${esc(title)}</h2><label for="modalInput" style="font-size:12px;color:var(--text-muted)">${esc(label)}</label><input id="modalInput" value="${escAttr(defaultVal)}" autofocus><div class="modal-buttons"><button class="btn btn-sm" onclick="resolve_modal(null)">${esc(__( 'Cancel', 'noodled' ))}</button><button class="btn btn-sm btn-accent" onclick="resolve_modal(document.getElementById('modalInput').value)">${esc(__( 'OK', 'noodled' ))}</button></div></div></div>`;
     window.resolve_modal = (val) => { el.innerHTML = ''; resolve(val); };
     const inp = document.getElementById('modalInput');
     inp.focus();
@@ -3778,7 +3778,7 @@ async function syncPull() {
     showToast(__( 'Sync failed', 'noodled' ));
   }
   btn.disabled = false;
-  btn.textContent = __( 'Sync', 'noodled' );
+  btn.textContent = _x( 'Sync', 'button: sync with GitHub', 'noodled' );
 }
 
 // Admins only (sync/status sends `unsynced` to admins alone): say when notes are
@@ -4053,7 +4053,7 @@ function createSmartNotebook() {
   const inStyle = 'width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input,#252530);color:var(--text);font-size:16px;box-sizing:border-box';
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal">
-      <h3>${esc(__( 'New smart notebook', 'noodled' ))}</h3>
+      <h2>${esc(__( 'New smart notebook', 'noodled' ))}</h2>
       <label for="snName" style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px">${esc(__( 'Name', 'noodled' ))}</label>
       <input id="snName" style="${inStyle};margin-bottom:10px" placeholder="${escAttr(__( 'e.g. Open tasks', 'noodled' ))}">
       <label for="snQuery" style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px">${esc(__( 'Query', 'noodled' ))}</label>
@@ -4144,7 +4144,7 @@ function renderGraph(nodes, edges, dropped) {
   const W = 800, H = 600;
   const el = document.getElementById('modalContainer');
   if (!nodes.length) {
-    el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''"><div class="modal modal-sm"><h3>${esc(__( 'Link graph', 'noodled' ))}</h3><p style="font-size:13px;color:var(--text-muted)">${esc(__( 'No links between notes yet. Connect notes with [[wiki-links]] and they will appear here.', 'noodled' ))}</p><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
+    el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''"><div class="modal modal-sm"><h2>${esc(__( 'Link graph', 'noodled' ))}</h2><p style="font-size:13px;color:var(--text-muted)">${esc(__( 'No links between notes yet. Connect notes with [[wiki-links]] and they will appear here.', 'noodled' ))}</p><div class="modal-buttons"><button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div></div></div>`;
     return;
   }
   layoutGraph(nodes, edges, W, H);
@@ -4161,7 +4161,7 @@ function renderGraph(nodes, edges, dropped) {
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)document.getElementById('modalContainer').innerHTML=''">
     <div class="modal graph-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h3 style="margin:0;font-size:15px">${esc(__( 'Link graph', 'noodled' ))}</h3>
+        <h2 style="margin:0;font-size:15px">${esc(__( 'Link graph', 'noodled' ))}</h2>
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''" aria-label="${escAttr(__( 'Close', 'noodled' ))}"><span aria-hidden="true">&times;</span></button>
       </div>
       <svg class="graph-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escAttr(__( 'Note link graph', 'noodled' ))}">${lines}${circles}</svg>
@@ -4301,7 +4301,7 @@ async function showHistory() {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
     <div class="modal">
-      <h3>${esc(__( 'Note History', 'noodled' ))}</h3>
+      <h2>${esc(__( 'Note History', 'noodled' ))}</h2>
       <div style="max-height:300px;overflow-y:auto">
         ${history.map((h, i) => `<div class="history-item" role="button" tabindex="0" onclick="showHistoryDiff(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showHistoryDiff(${i});}" style="padding:10px;cursor:pointer;border-bottom:1px solid var(--border)">
           <div style="font-size:12px;color:var(--text-muted)">${relativeTime(h.time)}${reasons[h.reason] ? ' · ' + esc(reasons[h.reason]) : ''} · ${esc(h.title || '')} <span style="float:right;color:var(--accent)">${esc(__( 'View changes', 'noodled' ))} &rsaquo;</span></div>
@@ -4373,7 +4373,7 @@ function showHistoryDiff(index) {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
     <div class="modal modal-lg">
-      <h3>${esc(__( 'Changes since this version', 'noodled' ))}</h3>
+      <h2>${esc(__( 'Changes since this version', 'noodled' ))}</h2>
       <div style="font-size:12px;color:var(--text-muted);margin:-4px 0 10px">${relativeTime(h.time)} &middot; <span style="color:var(--green,#34d399)">+${adds}</span> / <span style="color:var(--red,#f87171)">&minus;${dels}</span></div>
       <div class="diff-view">${diffHtml}</div>
       <div class="modal-buttons">
@@ -4569,7 +4569,7 @@ async function bulkDelete() {
 function showNotebookPicker(title) {
   return new Promise(resolve => {
     const el = document.getElementById('modalContainer');
-    el.innerHTML = `<div class="modal-overlay"><div class="modal modal-sm"><h3>${esc(title)}</h3>
+    el.innerHTML = `<div class="modal-overlay"><div class="modal modal-sm"><h2>${esc(title)}</h2>
       <div style="max-height:300px;overflow-y:auto" id="nbPickList"></div>
       <div class="modal-buttons"><button class="btn btn-sm" id="nbPickCancel">${esc(__( 'Cancel', 'noodled' ))}</button></div>
     </div></div>`;
@@ -4691,7 +4691,7 @@ async function showTagCloud() {
   if (!tags.length) { showToast(__( 'No tags found', 'noodled' )); return; }
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'Tags', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'Tags', 'noodled' ))}</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;max-height:300px;overflow-y:auto">
         ${tags.map(t => `<span class="tag-chip" role="button" tabindex="0" aria-label="${escAttr(sprintf( /* translators: %s is the tag name */ __( 'Filter by tag %s', 'noodled' ), t ))}" onclick="document.getElementById('modalContainer').innerHTML=''; filterByTag('${t}')">#${esc(t)}</span>`).join('')}
       </div>
@@ -4714,7 +4714,7 @@ function showTemplates() {
   const templates = config.templates || defaultTemplates;
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'New from Template', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'New from Template', 'noodled' ))}</h2>
       <div style="max-height:300px;overflow-y:auto">
         ${templates.map((t, i) => `<div class="template-item" style="display:flex;align-items:center;gap:6px"><span style="flex:1" role="button" tabindex="0" aria-label="${escAttr(sprintf( /* translators: %s is the template name */ __( 'Create note from %s template', 'noodled' ), t.name ))}" onclick="createFromTemplate(${i})">${esc(t.name)}</span>${t.custom ? `<button class="btn btn-sm" title="${escAttr(__( 'Delete template', 'noodled' ))}" onclick="event.stopPropagation(); deleteTemplate(${i})" style="padding:2px 8px">${icon('x')}</button>` : ''}</div>`).join('')}
       </div>
@@ -4778,7 +4778,7 @@ function updateFocusDisplay() {
 function showFocusOptions() {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'Focus Timer', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'Focus Timer', 'noodled' ))}</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''; startFocusTimer(15)">${esc(sprintf( /* translators: %d is the number of minutes */ __( '%d min', 'noodled' ), 15 ))}</button>
         <button class="btn btn-sm" onclick="document.getElementById('modalContainer').innerHTML=''; startFocusTimer(25)">${esc(sprintf( /* translators: %d is the number of minutes */ __( '%d min', 'noodled' ), 25 ))}</button>
@@ -4832,7 +4832,7 @@ async function showLinkGraph() {
 
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal"><h3>${esc(__( 'Note Links', 'noodled' ))}</h3>
+    <div class="modal"><h2>${esc(__( 'Note Links', 'noodled' ))}</h2>
       <div style="max-height:350px;overflow-y:auto;font-size:13px">
         ${connected.length ? connected.map(([title, targets]) =>
           `<div style="margin-bottom:12px"><strong>${esc(title)}</strong><div style="padding-left:16px;color:var(--text-muted)">${targets.map(t => {
@@ -4856,7 +4856,7 @@ const noteColorNames = [__( 'None', 'noodled' ), __( 'Blue', 'noodled' ), __( 'G
 function showColorPicker(noteId) {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal"><h3>${esc(__( 'Note Color', 'noodled' ))}</h3>
+    <div class="modal"><h2>${esc(__( 'Note Color', 'noodled' ))}</h2>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         ${noteColors.map((c, i) => `<div role="button" tabindex="0" aria-label="${escAttr(noteColorNames[i])}" onclick="setNoteColor(${noteId},'${c}');document.getElementById('modalContainer').innerHTML='';" style="width:36px;height:36px;border-radius:50%;cursor:pointer;border:2px solid var(--border);${c ? 'background:' + c : 'background:var(--bg-input)'}" title="${escAttr(noteColorNames[i])}"></div>`).join('')}
       </div>
@@ -4963,7 +4963,7 @@ function renderCalendar(days) {
     <div class="modal modal-sm cal-modal">
       <div class="cal-nav">
         <button class="btn btn-sm" onclick="calShift(-1)" aria-label="${escAttr(__( 'Previous month', 'noodled' ))}"><span aria-hidden="true">&lsaquo;</span></button>
-        <h3 style="margin:0;font-size:15px">${esc(monthLabel)}</h3>
+        <h2 style="margin:0;font-size:15px">${esc(monthLabel)}</h2>
         <button class="btn btn-sm" onclick="calShift(1)" aria-label="${escAttr(__( 'Next month', 'noodled' ))}"><span aria-hidden="true">&rsaquo;</span></button>
       </div>
       <div style="font-size:11px;color:var(--text-muted);text-align:center;margin:-2px 0 8px">${esc(__( 'Tap a day to open its journal. Dots mark days with notes.', 'noodled' ))}</div>
@@ -5193,7 +5193,7 @@ function showTOC() {
   if (!headings.length) { showToast(__( 'No headings found', 'noodled' )); return; }
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'Table of Contents', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'Table of Contents', 'noodled' ))}</h2>
       <div style="max-height:350px;overflow-y:auto">
         ${headings.map(h => `<div class="toc-item" role="button" tabindex="0" style="padding-left:${(h.level - 1) * 16}px" onclick="jumpToHeading(${h.line});document.getElementById('modalContainer').innerHTML='';">${esc(h.text)}</div>`).join('')}
       </div>
@@ -5253,7 +5253,7 @@ function aiModalShell(titleText, innerHtml) {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
     <div class="modal modal-lg">
-      <h3>${icon('sparkles')} ${esc(titleText)}</h3>
+      <h2>${icon('sparkles')} ${esc(titleText)}</h2>
       <div id="aiModalBody" aria-live="polite">${innerHtml}</div>
       <div style="margin-top:16px;text-align:right"><button class="btn" onclick="document.getElementById('modalContainer').innerHTML=''">${esc(__( 'Close', 'noodled' ))}</button></div>
     </div>
@@ -5410,7 +5410,7 @@ function openMapNav(lat, lng) {
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){closeMapNav();}">
     <div class="modal modal-sm map-nav-modal">
-      <h3>${esc(__( 'Open in…', 'noodled' ))}</h3>
+      <h2>${esc(__( 'Open in…', 'noodled' ))}</h2>
       <div class="map-nav-list">
         ${app(apple,  '🍎', __( 'Apple Maps', 'noodled' ))}
         ${app(google, '🗺️', __( 'Google Maps', 'noodled' ))}
@@ -5487,7 +5487,7 @@ async function showStats() {
 
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal"><h3>${esc(__( 'Statistics', 'noodled' ))}</h3>
+    <div class="modal"><h2>${esc(__( 'Statistics', 'noodled' ))}</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
         <div class="stat-card"><div class="stat-num">${totalNotes}</div><div class="stat-label">${esc(__( 'Notes', 'noodled' ))}</div></div>
         <div class="stat-card"><div class="stat-num">${totalWords.toLocaleString()}</div><div class="stat-label">${esc(__( 'Words', 'noodled' ))}</div></div>
@@ -5676,7 +5676,7 @@ function galReorder(fromId, toId) {
 }
 
 // Lightbox for image attachments, captioned with stored EXIF.
-let _lbImages = [], _lbIndex = 0;
+let _lbImages = [], _lbIndex = 0, _lbPrevFocus = null;
 function openLightbox(images, index) {
   if (!images || !images.length) return;
   _lbImages = images; _lbIndex = Math.max(0, index || 0);
@@ -5685,6 +5685,9 @@ function openLightbox(images, index) {
     lb = document.createElement('div');
     lb.id = 'noodledLightbox';
     lb.className = 'noodled-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', __( 'Image viewer', 'noodled' ));
     lb.innerHTML = `
       <button class="lb-close" onclick="closeLightbox()" aria-label="${escAttr(__( 'Close', 'noodled' ))}">${icon('x')}</button>
       <button class="lb-dl" onclick="downloadLightboxImage()" aria-label="${escAttr(__( 'Download', 'noodled' ))}">${icon('download')}</button>
@@ -5697,8 +5700,11 @@ function openLightbox(images, index) {
     document.addEventListener('keydown', lightboxKey);
     setupLightboxGestures(lb);
   }
+  _lbPrevFocus = document.activeElement;
   lb.style.display = 'flex';
   renderLightbox();
+  const lbClose = lb.querySelector('.lb-close');
+  if (lbClose) { try { lbClose.focus(); } catch (e) {} }
 }
 function renderLightbox() {
   const a = _lbImages[_lbIndex];
@@ -5740,6 +5746,7 @@ function lightboxStep(d) {
 function closeLightbox() {
   const lb = document.getElementById('noodledLightbox');
   if (lb) lb.style.display = 'none';
+  if (_lbPrevFocus) { try { _lbPrevFocus.focus(); } catch (e) {} _lbPrevFocus = null; }
 }
 function saveLightboxAlt() {
   const a = _lbImages[_lbIndex];
@@ -6172,7 +6179,7 @@ function showConflict(server, mine) {
   _conflictOpen = true;
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay"><div class="modal">
-    <h3>${esc(__( 'This note changed elsewhere', 'noodled' ))}</h3>
+    <h2>${esc(__( 'This note changed elsewhere', 'noodled' ))}</h2>
     <p style="font-size:13px;color:var(--text-muted);line-height:1.5">${sprintf( /* translators: %s is the note title */ __( 'Another device or tab saved "%s" after you opened it. Which version do you want to keep?', 'noodled' ), '<b>' + esc(server.title || '') + '</b>' )}</p>
     <div style="flex-wrap:wrap" class="modal-buttons">
       <button class="btn btn-sm" id="cfTheirs">${esc(__( 'Load theirs', 'noodled' ))}</button>
@@ -6293,6 +6300,10 @@ function setupModalA11y() {
       overlay._a11y = true;
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
+      if (!overlay.hasAttribute('aria-label') && !overlay.hasAttribute('aria-labelledby')) {
+        const hd = overlay.querySelector('h2, h3');
+        if (hd) { if (!hd.id) hd.id = 'modalTitle'; overlay.setAttribute('aria-labelledby', hd.id); }
+      }
       _lastModalFocus = document.activeElement;
       const f = overlay.querySelector('input,textarea,button,select,[tabindex]');
       if (f) setTimeout(() => { try { f.focus(); } catch (e) {} }, 30);
@@ -6560,7 +6571,7 @@ async function makePdfsSearchable() {
   _pdfBackfill = run;
   mc.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){cancelPdfBackfill();}">
     <div class="modal modal-sm pdf-backfill" role="dialog" aria-modal="true" aria-labelledby="pdfBfTitle">
-      <h3 id="pdfBfTitle">${icon('search')} ${esc(__( 'Make PDFs searchable', 'noodled' ))}</h3>
+      <h2 id="pdfBfTitle">${icon('search')} ${esc(__( 'Make PDFs searchable', 'noodled' ))}</h2>
       <p class="pdf-bf-status" id="pdfBfStatus" aria-live="polite">${esc(__( 'Looking for PDFs…', 'noodled' ))}</p>
       <div class="pdf-bf-bar" aria-hidden="true"><span id="pdfBfBar"></span></div>
       <p class="pdf-bf-note">${esc(__( 'Text is read in this browser. Scanned pages without text cannot be searched.', 'noodled' ))}</p>
@@ -6795,7 +6806,7 @@ function showReadingPrefs() {
   const p = (config.editor_prefs = config.editor_prefs || {});
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'Reading preferences', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'Reading preferences', 'noodled' ))}</h2>
       <label style="display:block;font-size:12px;color:var(--text-muted);margin:10px 0 4px">${esc(__( 'Font size', 'noodled' ))}</label>
       <input type="range" id="rpSize" aria-label="${escAttr(__( 'Font size', 'noodled' ))}" min="13" max="22" step="1" value="${p.size || 16}" style="width:100%">
       <label style="display:block;font-size:12px;color:var(--text-muted);margin:10px 0 4px">${esc(__( 'Line height', 'noodled' ))}</label>
@@ -6825,7 +6836,7 @@ function manageTags() {
   const tags = Object.keys(counts).sort();
   const el = document.getElementById('modalContainer');
   el.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this){document.getElementById('modalContainer').innerHTML='';}">
-    <div class="modal modal-sm"><h3>${esc(__( 'Manage tags', 'noodled' ))}</h3>
+    <div class="modal modal-sm"><h2>${esc(__( 'Manage tags', 'noodled' ))}</h2>
       <div style="max-height:50vh;overflow:auto">${tags.length ? tags.map(t => `
         <div class="mt-row" style="display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--border)">
           <span style="flex:1">#${esc(t)} <span style="color:var(--text-muted);font-size:11px">${counts[t] || 0}</span></span>
@@ -6926,7 +6937,7 @@ async function doInstall() {
 /* ── Undo-delete toast ─────────────────────────────────────── */
 function showUndoToast(msg, onUndo) {
   let t = document.getElementById('undoToast');
-  if (!t) { t = document.createElement('div'); t.id = 'undoToast'; t.className = 'undo-toast'; document.body.appendChild(t); }
+  if (!t) { t = document.createElement('div'); t.id = 'undoToast'; t.className = 'undo-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.innerHTML = `<span class="ut-msg"></span><button type="button" class="ut-btn">${esc(__( 'Undo', 'noodled' ))}</button>`;
   t.querySelector('.ut-msg').textContent = msg;
   let done = false;

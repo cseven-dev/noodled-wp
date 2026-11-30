@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Noodled 1.1.162\n"
+"Project-Id-Version: Noodled 1.1.163\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/noodled-wp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:58:34+00:00\n"
+"POT-Creation-Date: 2026-11-30T21:53:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: noodled\n"
@@ -59,8 +59,8 @@ msgstr ""
 #: assets/js/noodled.js:3966
 #: assets/js/noodled.js:4111
 #: assets/js/noodled.js:5355
-#: assets/js/noodled.js:6196
-#: assets/js/noodled.js:7098
+#: assets/js/noodled.js:6203
+#: assets/js/noodled.js:7109
 msgid "Untitled"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 #: assets/js/noodled.js:4789
 #: assets/js/noodled.js:4864
 #: assets/js/noodled.js:5420
-#: assets/js/noodled.js:6567
+#: assets/js/noodled.js:6578
 msgid "Cancel"
 msgstr ""
 
@@ -191,15 +191,15 @@ msgstr ""
 
 #. translators: %s is the brand name.
 #: includes/class-noodled-app.php:344
-#: templates/login.php:252
+#: templates/login.php:257
 msgid "We'll send a PIN to your email"
 msgstr ""
 
 #: includes/class-noodled-app.php:345
 #: includes/class-noodled-app.php:366
-#: templates/login.php:255
-#: templates/login.php:343
-#: templates/login.php:354
+#: templates/login.php:260
+#: templates/login.php:348
+#: templates/login.php:359
 msgid "Continue"
 msgstr ""
 
@@ -230,10 +230,10 @@ msgstr ""
 
 #: includes/class-noodled-app.php:352
 #: includes/class-noodled-app.php:367
-#: templates/login.php:251
-#: templates/login.php:270
-#: templates/login.php:381
-#: templates/login.php:392
+#: templates/login.php:256
+#: templates/login.php:275
+#: templates/login.php:386
+#: templates/login.php:397
 msgid "Sign in"
 msgstr ""
 
@@ -268,20 +268,20 @@ msgid "Already have one? Sign in"
 msgstr ""
 
 #: includes/class-noodled-app.php:358
-#: templates/login.php:254
-#: templates/login.php:289
+#: templates/login.php:259
+#: templates/login.php:294
 #: assets/js/noodled.js:408
 #: assets/js/noodled.js:472
 msgid "Email address"
 msgstr ""
 
 #: includes/class-noodled-app.php:359
-#: templates/login.php:269
+#: templates/login.php:274
 msgid "6-digit PIN"
 msgstr ""
 
 #: includes/class-noodled-app.php:360
-#: templates/login.php:288
+#: templates/login.php:293
 msgid "Your name"
 msgstr ""
 
@@ -1069,9 +1069,6 @@ msgid "Import"
 msgstr ""
 
 #: includes/class-noodled-settings.php:73
-#: templates/app.php:98
-#: templates/app.php:196
-#: assets/js/noodled.js:3781
 msgid "Sync"
 msgstr ""
 
@@ -1409,7 +1406,7 @@ msgstr ""
 #: assets/js/noodled.js:495
 #: assets/js/noodled.js:3176
 #: assets/js/noodled.js:3192
-#: assets/js/noodled.js:6871
+#: assets/js/noodled.js:6882
 msgid "Remove"
 msgstr ""
 
@@ -1806,8 +1803,10 @@ msgstr ""
 msgid "Back to notes"
 msgstr ""
 
+#. translators: %s is the app/brand name shown in the toolbar
 #: templates/app.php:86
-msgid "Close note and go home"
+#, php-format
+msgid "%s: close note and go home"
 msgstr ""
 
 #: templates/app.php:88
@@ -1815,7 +1814,7 @@ msgstr ""
 #: assets/js/noodled.js:1487
 #: assets/js/noodled.js:2652
 #: assets/js/noodled.js:3276
-#: assets/js/noodled.js:6089
+#: assets/js/noodled.js:6096
 msgid "New note"
 msgstr ""
 
@@ -1824,7 +1823,6 @@ msgid "Add files to this note (or a new one)"
 msgstr ""
 
 #: templates/app.php:89
-#: templates/app.php:155
 msgid "Files"
 msgstr ""
 
@@ -1836,12 +1834,19 @@ msgstr ""
 msgid "Sync with GitHub"
 msgstr ""
 
+#: templates/app.php:98
+#: templates/app.php:196
+#: assets/js/noodled.js:3781
+msgctxt "button: sync with GitHub"
+msgid "Sync"
+msgstr ""
+
 #: templates/app.php:100
 msgid "Import Plaud recordings"
 msgstr ""
 
 #: templates/app.php:103
-#: assets/js/noodled.js:6100
+#: assets/js/noodled.js:6107
 msgid "Toggle theme"
 msgstr ""
 
@@ -1868,7 +1873,7 @@ msgstr ""
 
 #: templates/app.php:123
 #: assets/js/noodled.js:2665
-#: assets/js/noodled.js:6097
+#: assets/js/noodled.js:6104
 msgid "Browse tags"
 msgstr ""
 
@@ -1914,7 +1919,7 @@ msgid "Search notes..."
 msgstr ""
 
 #: templates/app.php:146
-#: assets/js/noodled.js:6093
+#: assets/js/noodled.js:6100
 msgid "Search notes"
 msgstr ""
 
@@ -1929,6 +1934,7 @@ msgstr ""
 
 #: templates/app.php:149
 #: assets/js/noodled.js:819
+msgctxt "search scope: the current notebook only"
 msgid "Here"
 msgstr ""
 
@@ -1937,8 +1943,8 @@ msgid "Change sort order"
 msgstr ""
 
 #: templates/app.php:150
-#: assets/js/noodled.js:997
 #: assets/js/noodled.js:1078
+msgctxt "sort order: by modified date"
 msgid "Modified"
 msgstr ""
 
@@ -1947,9 +1953,14 @@ msgstr ""
 msgid "Search filters"
 msgstr ""
 
+#: templates/app.php:155
+msgctxt "list filter: notes with attachments"
+msgid "Files"
+msgstr ""
+
 #: templates/app.php:158
-#: assets/js/noodled.js:6245
 #: assets/js/noodled.js:6252
+#: assets/js/noodled.js:6259
 msgid "Pull to refresh"
 msgstr ""
 
@@ -1978,9 +1989,9 @@ msgstr ""
 #: assets/js/noodled.js:3085
 #: assets/js/noodled.js:4554
 #: assets/js/noodled.js:5651
-#: assets/js/noodled.js:5691
-#: assets/js/noodled.js:5762
-#: assets/js/noodled.js:6833
+#: assets/js/noodled.js:5694
+#: assets/js/noodled.js:5769
+#: assets/js/noodled.js:6844
 msgid "Delete"
 msgstr ""
 
@@ -2013,7 +2024,7 @@ msgstr ""
 
 #: templates/app.php:209
 #: assets/js/noodled.js:2661
-#: assets/js/noodled.js:6095
+#: assets/js/noodled.js:6102
 msgid "Quick capture"
 msgstr ""
 
@@ -2753,7 +2764,7 @@ msgstr ""
 
 #: templates/landing.php:1290
 #: assets/js/noodled.js:2673
-#: assets/js/noodled.js:6103
+#: assets/js/noodled.js:6110
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -2783,81 +2794,81 @@ msgstr ""
 msgid "Download v%s"
 msgstr ""
 
-#: templates/login.php:254
+#: templates/login.php:259
 msgid "you@example.com"
 msgstr ""
 
-#: templates/login.php:261
+#: templates/login.php:266
 msgid "Don't have an account? Create one"
 msgstr ""
 
-#: templates/login.php:266
+#: templates/login.php:271
 msgid "Enter PIN"
 msgstr ""
 
-#: templates/login.php:267
+#: templates/login.php:272
 msgid "Check your email for a 6-digit code"
 msgstr ""
 
-#: templates/login.php:273
+#: templates/login.php:278
 msgid "Use a different email"
 msgstr ""
 
-#: templates/login.php:285
 #: templates/login.php:290
-#: templates/login.php:446
+#: templates/login.php:295
+#: templates/login.php:451
 msgid "Create account"
 msgstr ""
 
-#: templates/login.php:286
+#: templates/login.php:291
 msgid "Enter your details to get started"
 msgstr ""
 
-#: templates/login.php:293
+#: templates/login.php:298
 msgid "Already have an account? Sign in"
 msgstr ""
 
-#: templates/login.php:302
+#: templates/login.php:307
 msgid "Markdown notes with rich editing"
 msgstr ""
 
-#: templates/login.php:306
+#: templates/login.php:311
 msgid "Private notebooks with sharing"
 msgstr ""
 
-#: templates/login.php:310
+#: templates/login.php:315
 msgid "Syncs with desktop app"
 msgstr ""
 
-#: templates/login.php:327
+#: templates/login.php:332
 msgid "Sending…"
 msgstr ""
 
-#: templates/login.php:351
-#: templates/login.php:389
-#: templates/login.php:441
+#: templates/login.php:356
+#: templates/login.php:394
+#: templates/login.php:446
 msgid "Something went wrong. Try again."
 msgstr ""
 
-#: templates/login.php:365
+#: templates/login.php:370
 msgid "Verifying…"
 msgstr ""
 
 #. translators: %s: the user's name
-#: templates/login.php:384
+#: templates/login.php:389
 #, php-format
 msgid "Welcome back, %s!"
 msgstr ""
 
-#: templates/login.php:417
+#: templates/login.php:422
 msgid "Creating…"
 msgstr ""
 
-#: templates/login.php:432
+#: templates/login.php:437
 msgid "Account created! Waiting for admin approval."
 msgstr ""
 
-#: templates/login.php:435
+#: templates/login.php:440
 msgid "Account created! A PIN has been sent to your email."
 msgstr ""
 
@@ -2939,7 +2950,7 @@ msgid "Notebook moved"
 msgstr ""
 
 #: assets/js/noodled.js:388
-#: assets/js/noodled.js:6832
+#: assets/js/noodled.js:6843
 msgid "Rename"
 msgstr ""
 
@@ -3034,9 +3045,9 @@ msgstr ""
 #: assets/js/noodled.js:5258
 #: assets/js/noodled.js:5502
 #: assets/js/noodled.js:5524
-#: assets/js/noodled.js:5689
-#: assets/js/noodled.js:6575
-#: assets/js/noodled.js:6835
+#: assets/js/noodled.js:5692
+#: assets/js/noodled.js:6586
+#: assets/js/noodled.js:6846
 msgid "Close"
 msgstr ""
 
@@ -3153,7 +3164,7 @@ msgid "Past year"
 msgstr ""
 
 #: assets/js/noodled.js:992
-#: assets/js/noodled.js:6142
+#: assets/js/noodled.js:6149
 msgid "Notebook"
 msgstr ""
 
@@ -3162,8 +3173,12 @@ msgid "Tag"
 msgstr ""
 
 #: assets/js/noodled.js:996
-#: assets/js/noodled.js:6834
+#: assets/js/noodled.js:6845
 msgid "No tags yet."
+msgstr ""
+
+#: assets/js/noodled.js:997
+msgid "Modified"
 msgstr ""
 
 #: assets/js/noodled.js:999
@@ -3223,7 +3238,7 @@ msgstr ""
 
 #: assets/js/noodled.js:1199
 #: assets/js/noodled.js:1275
-#: assets/js/noodled.js:6280
+#: assets/js/noodled.js:6287
 msgid "Pinned"
 msgstr ""
 
@@ -3341,7 +3356,7 @@ msgstr ""
 
 #: assets/js/noodled.js:1491
 #: assets/js/noodled.js:2656
-#: assets/js/noodled.js:6090
+#: assets/js/noodled.js:6097
 msgid "Code note"
 msgstr ""
 
@@ -3451,7 +3466,7 @@ msgstr ""
 
 #: assets/js/noodled.js:1699
 #: assets/js/noodled.js:2777
-#: assets/js/noodled.js:6275
+#: assets/js/noodled.js:6282
 msgid "Note moved to trash"
 msgstr ""
 
@@ -3467,7 +3482,7 @@ msgid "Could not move note"
 msgstr ""
 
 #: assets/js/noodled.js:1750
-#: assets/js/noodled.js:6941
+#: assets/js/noodled.js:6952
 msgid "Restored"
 msgstr ""
 
@@ -3504,23 +3519,23 @@ msgid "Code language (for syntax highlighting)"
 msgstr ""
 
 #: assets/js/noodled.js:1806
-#: assets/js/noodled.js:6993
+#: assets/js/noodled.js:7004
 msgid "Bullet list"
 msgstr ""
 
 #: assets/js/noodled.js:1807
-#: assets/js/noodled.js:6992
+#: assets/js/noodled.js:7003
 msgid "Checklist"
 msgstr ""
 
 #: assets/js/noodled.js:1808
-#: assets/js/noodled.js:6991
+#: assets/js/noodled.js:7002
 msgid "Heading"
 msgstr ""
 
 #: assets/js/noodled.js:1810
 #: assets/js/noodled.js:1833
-#: assets/js/noodled.js:6106
+#: assets/js/noodled.js:6113
 msgid "Version history"
 msgstr ""
 
@@ -3529,8 +3544,8 @@ msgid "Summarize with AI"
 msgstr ""
 
 #: assets/js/noodled.js:1812
-#: assets/js/noodled.js:6485
-#: assets/js/noodled.js:6685
+#: assets/js/noodled.js:6496
+#: assets/js/noodled.js:6696
 msgid "Copy"
 msgstr ""
 
@@ -3539,7 +3554,7 @@ msgid "Copy note"
 msgstr ""
 
 #: assets/js/noodled.js:1813
-#: assets/js/noodled.js:6092
+#: assets/js/noodled.js:6099
 msgid "Add files"
 msgstr ""
 
@@ -3612,12 +3627,12 @@ msgid "Word count goal"
 msgstr ""
 
 #: assets/js/noodled.js:1835
-#: assets/js/noodled.js:6879
+#: assets/js/noodled.js:6890
 msgid "Save as template"
 msgstr ""
 
 #: assets/js/noodled.js:1836
-#: assets/js/noodled.js:6798
+#: assets/js/noodled.js:6809
 msgid "Reading preferences"
 msgstr ""
 
@@ -3805,7 +3820,7 @@ msgstr ""
 #: assets/js/noodled.js:2514
 #: assets/js/noodled.js:2546
 #: assets/js/noodled.js:2662
-#: assets/js/noodled.js:6098
+#: assets/js/noodled.js:6105
 msgid "Web clipper"
 msgstr ""
 
@@ -3872,7 +3887,7 @@ msgid "Reset token"
 msgstr ""
 
 #: assets/js/noodled.js:2536
-#: assets/js/noodled.js:6806
+#: assets/js/noodled.js:6817
 msgid "Done"
 msgstr ""
 
@@ -3937,7 +3952,7 @@ msgid "Capture"
 msgstr ""
 
 #: assets/js/noodled.js:2659
-#: assets/js/noodled.js:6091
+#: assets/js/noodled.js:6098
 msgid "New from template"
 msgstr ""
 
@@ -3946,7 +3961,7 @@ msgid "Start from a shape, not a blank stare."
 msgstr ""
 
 #: assets/js/noodled.js:2660
-#: assets/js/noodled.js:6094
+#: assets/js/noodled.js:6101
 msgid "Daily journal"
 msgstr ""
 
@@ -3971,7 +3986,7 @@ msgid "Every #hashtag you've ever scribbled, gathered in one spot."
 msgstr ""
 
 #: assets/js/noodled.js:2666
-#: assets/js/noodled.js:6828
+#: assets/js/noodled.js:6839
 msgid "Manage tags"
 msgstr ""
 
@@ -4009,7 +4024,7 @@ msgid "Tools"
 msgstr ""
 
 #: assets/js/noodled.js:2672
-#: assets/js/noodled.js:6096
+#: assets/js/noodled.js:6103
 msgid "Focus timer"
 msgstr ""
 
@@ -4026,7 +4041,7 @@ msgid "Data & sync"
 msgstr ""
 
 #: assets/js/noodled.js:2676
-#: assets/js/noodled.js:6099
+#: assets/js/noodled.js:6106
 msgid "Sync now"
 msgstr ""
 
@@ -4043,7 +4058,7 @@ msgid "Bring the old shoebox over. We'll unpack the .enex."
 msgstr ""
 
 #: assets/js/noodled.js:2678
-#: assets/js/noodled.js:6563
+#: assets/js/noodled.js:6574
 msgid "Make PDFs searchable"
 msgstr ""
 
@@ -4052,7 +4067,7 @@ msgid "Read the text inside your PDFs so search can find them. Scanned pages wit
 msgstr ""
 
 #: assets/js/noodled.js:2679
-#: assets/js/noodled.js:6101
+#: assets/js/noodled.js:6108
 msgid "Download everything (zip)"
 msgstr ""
 
@@ -4061,7 +4076,7 @@ msgid "Zip the whole lot up. Belt, meet suspenders."
 msgstr ""
 
 #: assets/js/noodled.js:2680
-#: assets/js/noodled.js:6102
+#: assets/js/noodled.js:6109
 msgid "Import backup"
 msgstr ""
 
@@ -4078,7 +4093,7 @@ msgid "Peek at your public landing page. A Back button brings you home."
 msgstr ""
 
 #: assets/js/noodled.js:2686
-#: assets/js/noodled.js:6105
+#: assets/js/noodled.js:6112
 msgid "Manage people"
 msgstr ""
 
@@ -4170,15 +4185,15 @@ msgid "Delete this attachment?"
 msgstr ""
 
 #: assets/js/noodled.js:3087
-#: assets/js/noodled.js:5764
-#: assets/js/noodled.js:6272
+#: assets/js/noodled.js:5771
+#: assets/js/noodled.js:6279
 msgid "Delete failed"
 msgstr ""
 
 #: assets/js/noodled.js:3091
 #: assets/js/noodled.js:4564
-#: assets/js/noodled.js:5768
-#: assets/js/noodled.js:5771
+#: assets/js/noodled.js:5775
+#: assets/js/noodled.js:5778
 msgid "Deleted"
 msgstr ""
 
@@ -4188,7 +4203,7 @@ msgstr ""
 
 #. translators: %s is the error message
 #: assets/js/noodled.js:3122
-#: assets/js/noodled.js:6421
+#: assets/js/noodled.js:6432
 #, js-format
 msgid "Import failed: %s"
 msgstr ""
@@ -4201,7 +4216,7 @@ msgstr ""
 
 #. translators: %d is the number of notes imported
 #: assets/js/noodled.js:3132
-#: assets/js/noodled.js:6425
+#: assets/js/noodled.js:6436
 #, js-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -4209,7 +4224,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/noodled.js:3135
-#: assets/js/noodled.js:6426
+#: assets/js/noodled.js:6437
 msgid "Import failed"
 msgstr ""
 
@@ -4285,7 +4300,7 @@ msgid "invited"
 msgstr ""
 
 #: assets/js/noodled.js:3253
-#: assets/js/noodled.js:6686
+#: assets/js/noodled.js:6697
 msgid "Copy failed"
 msgstr ""
 
@@ -4681,7 +4696,7 @@ msgid "Delete column"
 msgstr ""
 
 #: assets/js/noodled.js:4461
-#: assets/js/noodled.js:6997
+#: assets/js/noodled.js:7008
 msgid "Column"
 msgstr ""
 
@@ -5033,7 +5048,7 @@ msgid "Summary added to the top of the note"
 msgstr ""
 
 #: assets/js/noodled.js:5324
-#: assets/js/noodled.js:6107
+#: assets/js/noodled.js:6114
 msgid "Ask your notes"
 msgstr ""
 
@@ -5166,195 +5181,199 @@ msgid "Delete attachment"
 msgstr ""
 
 #: assets/js/noodled.js:5690
+msgid "Image viewer"
+msgstr ""
+
+#: assets/js/noodled.js:5693
 msgid "Download"
 msgstr ""
 
-#: assets/js/noodled.js:5692
+#: assets/js/noodled.js:5695
 msgid "Previous"
 msgstr ""
 
-#: assets/js/noodled.js:5694
+#: assets/js/noodled.js:5697
 msgid "Next"
 msgstr ""
 
-#: assets/js/noodled.js:5709
+#: assets/js/noodled.js:5715
 msgid "Attachment image"
 msgstr ""
 
-#: assets/js/noodled.js:5711
+#: assets/js/noodled.js:5717
 msgid "Describe this image (alt text)…"
 msgstr ""
 
-#: assets/js/noodled.js:5711
+#: assets/js/noodled.js:5717
 msgid "Image alt text"
 msgstr ""
 
-#: assets/js/noodled.js:5726
+#: assets/js/noodled.js:5732
 msgid "map"
 msgstr ""
 
-#: assets/js/noodled.js:5762
+#: assets/js/noodled.js:5769
 msgid "Delete this image?"
 msgstr ""
 
 #. translators: %d is the number of matches found
-#: assets/js/noodled.js:5972
+#: assets/js/noodled.js:5979
 #, js-format
 msgid "%d match"
 msgid_plural "%d matches"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/noodled.js:6110
+#: assets/js/noodled.js:6117
 msgid "Type a command or note…"
 msgstr ""
 
-#: assets/js/noodled.js:6110
+#: assets/js/noodled.js:6117
 msgid "Command palette"
 msgstr ""
 
-#: assets/js/noodled.js:6111
+#: assets/js/noodled.js:6118
 msgid "Results"
 msgstr ""
 
-#: assets/js/noodled.js:6144
+#: assets/js/noodled.js:6151
 msgid "No matches"
 msgstr ""
 
-#: assets/js/noodled.js:6175
+#: assets/js/noodled.js:6182
 msgid "This note changed elsewhere"
 msgstr ""
 
 #. translators: %s is the note title
-#: assets/js/noodled.js:6176
+#: assets/js/noodled.js:6183
 #, js-format
 msgid "Another device or tab saved \"%s\" after you opened it. Which version do you want to keep?"
 msgstr ""
 
-#: assets/js/noodled.js:6178
+#: assets/js/noodled.js:6185
 msgid "Load theirs"
 msgstr ""
 
-#: assets/js/noodled.js:6179
+#: assets/js/noodled.js:6186
 msgid "Keep both"
 msgstr ""
 
-#: assets/js/noodled.js:6180
+#: assets/js/noodled.js:6187
 msgid "Keep mine"
 msgstr ""
 
-#: assets/js/noodled.js:6185
+#: assets/js/noodled.js:6192
 msgid "Kept your version"
 msgstr ""
 
-#: assets/js/noodled.js:6190
+#: assets/js/noodled.js:6197
 msgid "Loaded the other version"
 msgstr ""
 
 #. translators: %s: note title; the copy keeps my version when both conflicting versions are kept
-#: assets/js/noodled.js:6196
+#: assets/js/noodled.js:6203
 #, js-format
 msgid "%s (conflict copy)"
 msgstr ""
 
-#: assets/js/noodled.js:6199
+#: assets/js/noodled.js:6206
 msgid "Saved both versions"
 msgstr ""
 
-#: assets/js/noodled.js:6252
+#: assets/js/noodled.js:6259
 msgid "Release to refresh"
 msgstr ""
 
-#: assets/js/noodled.js:6261
+#: assets/js/noodled.js:6268
 msgid "Refreshing…"
 msgstr ""
 
-#: assets/js/noodled.js:6280
+#: assets/js/noodled.js:6287
 msgid "Unpinned"
 msgstr ""
 
-#: assets/js/noodled.js:6382
+#: assets/js/noodled.js:6393
 msgid "Recent searches"
 msgstr ""
 
-#: assets/js/noodled.js:6401
+#: assets/js/noodled.js:6412
 msgid "Preparing your backup…"
 msgstr ""
 
-#: assets/js/noodled.js:6416
+#: assets/js/noodled.js:6427
 msgid "Importing backup…"
 msgstr ""
 
-#: assets/js/noodled.js:6564
+#: assets/js/noodled.js:6575
 msgid "Looking for PDFs…"
 msgstr ""
 
-#: assets/js/noodled.js:6566
+#: assets/js/noodled.js:6577
 msgid "Text is read in this browser. Scanned pages without text cannot be searched."
 msgstr ""
 
-#: assets/js/noodled.js:6578
+#: assets/js/noodled.js:6589
 msgid "Could not load the list of PDFs."
 msgstr ""
 
-#: assets/js/noodled.js:6580
+#: assets/js/noodled.js:6591
 msgid "All your PDFs are already searchable."
 msgstr ""
 
 #. translators: %1$d is the current PDF number, %2$d is the total
-#: assets/js/noodled.js:6585
+#: assets/js/noodled.js:6596
 #, js-format
 msgid "Reading PDF %1$d of %2$d…"
 msgstr ""
 
 #. translators: %1$d is the number of PDFs made searchable, %2$d is the number that could not be read
-#: assets/js/noodled.js:6598
+#: assets/js/noodled.js:6609
 #, js-format
 msgid "%1$d made searchable, %2$d could not be read."
 msgstr ""
 
 #. translators: %s is the "N made searchable, N could not be read." sentence
-#: assets/js/noodled.js:6600
+#: assets/js/noodled.js:6611
 #, js-format
 msgid "Stopped. %s"
 msgstr ""
 
-#: assets/js/noodled.js:6605
+#: assets/js/noodled.js:6616
 msgid "Stopping after this PDF…"
 msgstr ""
 
-#: assets/js/noodled.js:6685
+#: assets/js/noodled.js:6696
 msgid "Copied"
 msgstr ""
 
-#: assets/js/noodled.js:6799
-#: assets/js/noodled.js:6800
+#: assets/js/noodled.js:6810
+#: assets/js/noodled.js:6811
 msgid "Font size"
 msgstr ""
 
-#: assets/js/noodled.js:6801
-#: assets/js/noodled.js:6802
+#: assets/js/noodled.js:6812
+#: assets/js/noodled.js:6813
 msgid "Line height"
 msgstr ""
 
-#: assets/js/noodled.js:6803
+#: assets/js/noodled.js:6814
 msgid "Serif body font"
 msgstr ""
 
-#: assets/js/noodled.js:6804
+#: assets/js/noodled.js:6815
 msgid "Use the full width"
 msgstr ""
 
-#: assets/js/noodled.js:6805
+#: assets/js/noodled.js:6816
 msgid "Flow long notes into columns on wide screens"
 msgstr ""
 
-#: assets/js/noodled.js:6842
+#: assets/js/noodled.js:6853
 msgid "No notes use that tag"
 msgstr ""
 
 #. translators: %d is the number of notes being updated
-#: assets/js/noodled.js:6845
+#: assets/js/noodled.js:6856
 #, js-format
 msgid "Updating %d note…"
 msgid_plural "Updating %d notes…"
@@ -5362,7 +5381,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$d is the number of notes updated, %2$d is the number of notes skipped because they changed elsewhere
-#: assets/js/noodled.js:6859
+#: assets/js/noodled.js:6870
 #, js-format
 msgid "Updated %1$d note, skipped %2$d changed elsewhere"
 msgid_plural "Updated %1$d notes, skipped %2$d changed elsewhere"
@@ -5370,95 +5389,95 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the tag name
-#: assets/js/noodled.js:6863
+#: assets/js/noodled.js:6874
 msgid "Rename tag"
 msgstr ""
 
 #. translators: %s: tag name
-#: assets/js/noodled.js:6863
+#: assets/js/noodled.js:6874
 #, js-format
 msgid "New name for #%s"
 msgstr ""
 
 #. translators: %1$s is the old tag name, %2$s is the new tag name
-#: assets/js/noodled.js:6867
+#: assets/js/noodled.js:6878
 #, js-format
 msgid "Renamed #%1$s → #%2$s"
 msgstr ""
 
 #. translators: %s is the tag name
-#: assets/js/noodled.js:6871
+#: assets/js/noodled.js:6882
 #, js-format
 msgid "Remove #%s from all notes? (The notes stay; only the tag is removed.)"
 msgstr ""
 
 #. translators: %s is the tag name
-#: assets/js/noodled.js:6873
+#: assets/js/noodled.js:6884
 #, js-format
 msgid "Removed #%s"
 msgstr ""
 
-#: assets/js/noodled.js:6878
-#: assets/js/noodled.js:7095
-#: assets/js/noodled.js:7104
+#: assets/js/noodled.js:6889
+#: assets/js/noodled.js:7106
+#: assets/js/noodled.js:7115
 msgid "Open a note first"
 msgstr ""
 
-#: assets/js/noodled.js:6879
+#: assets/js/noodled.js:6890
 msgid "Template name:"
 msgstr ""
 
-#: assets/js/noodled.js:6885
+#: assets/js/noodled.js:6896
 msgid "Template saved"
 msgstr ""
 
 #. translators: %s is the app/brand name
-#: assets/js/noodled.js:6911
+#: assets/js/noodled.js:6922
 #, js-format
 msgid "Install %s for quick access & offline notes"
 msgstr ""
 
-#: assets/js/noodled.js:6912
+#: assets/js/noodled.js:6923
 msgid "Install"
 msgstr ""
 
-#: assets/js/noodled.js:6913
+#: assets/js/noodled.js:6924
 msgid "Not now"
 msgstr ""
 
-#: assets/js/noodled.js:6930
+#: assets/js/noodled.js:6941
 msgid "Undo"
 msgstr ""
 
-#: assets/js/noodled.js:6939
+#: assets/js/noodled.js:6950
 msgid "Undo failed"
 msgstr ""
 
-#: assets/js/noodled.js:6948
+#: assets/js/noodled.js:6959
 msgid "No recent notes yet"
 msgstr ""
 
-#: assets/js/noodled.js:6950
+#: assets/js/noodled.js:6961
 msgid "Recent notes"
 msgstr ""
 
-#: assets/js/noodled.js:6994
+#: assets/js/noodled.js:7005
 msgid "Numbered list"
 msgstr ""
 
-#: assets/js/noodled.js:6995
+#: assets/js/noodled.js:7006
 msgid "Divider"
 msgstr ""
 
 #. translators: %s is a column header placeholder for a new table
-#: assets/js/noodled.js:6997
+#: assets/js/noodled.js:7008
 msgid "Table"
 msgstr ""
 
-#: assets/js/noodled.js:6998
+#: assets/js/noodled.js:7009
 msgid "Today's date"
 msgstr ""
 
-#: assets/js/noodled.js:7005
+#: assets/js/noodled.js:7016
 msgid "Slash commands"
 msgstr ""

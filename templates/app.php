@@ -77,13 +77,13 @@ echo esc_html( sprintf( __( '%s notes', 'noodled' ), Noodled_Settings::get_brand
 </div>
 
 <!-- Offline banner -->
-<div class="offline-banner" id="offlineBanner"><?php esc_html_e( "You're offline — changes will save when you reconnect", 'noodled' ); ?></div>
+<div class="offline-banner" id="offlineBanner" role="status"><?php esc_html_e( "You're offline — changes will save when you reconnect", 'noodled' ); ?></div>
 
 <!-- Top toolbar — clean and minimal -->
 <header class="toolbar" role="banner">
   <button class="btn-icon mobile-menu" onclick="toggleSidebar()" title="<?php esc_attr_e( 'Menu', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Open menu', 'noodled' ); ?>"><?php echo $noodled_icon( 'menu' ); ?></button>
   <button class="btn-icon mobile-back" onclick="closeNote()" title="<?php esc_attr_e( 'Back', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Back to notes', 'noodled' ); ?>"><?php echo $noodled_icon( 'arrow-left' ); ?></button>
-  <span class="logo" onclick="closeNote()" role="button" tabindex="0" aria-label="<?php esc_attr_e( 'Close note and go home', 'noodled' ); ?>" style="cursor:pointer"><?php echo esc_html( Noodled_Settings::get_brand_name() ); ?></span>
+  <button type="button" class="logo" onclick="closeNote()" aria-label="<?php /* translators: %s is the app/brand name shown in the toolbar */ echo esc_attr( sprintf( __( '%s: close note and go home', 'noodled' ), Noodled_Settings::get_brand_name() ) ); ?>" style="cursor:pointer"><?php echo esc_html( Noodled_Settings::get_brand_name() ); ?></button>
   <span class="logo-version">v<?php echo NOODLED_VERSION; ?></span>
   <button class="btn btn-sm hide-mobile" id="newNoteBtn" onclick="createNote()" title="<?php esc_attr_e( 'New note', 'noodled' ); ?>"><?php echo $noodled_icon( 'plus' ); ?> <?php esc_html_e( 'New note', 'noodled' ); ?></button>
   <button class="btn btn-sm hide-mobile" id="addFilesBtn" onclick="uploadFiles()" title="<?php esc_attr_e( 'Add files to this note (or a new one)', 'noodled' ); ?>"><?php echo $noodled_icon( 'plus' ); ?> <?php esc_html_e( 'Files', 'noodled' ); ?></button>
@@ -95,7 +95,7 @@ echo esc_html( sprintf( __( '%s notes', 'noodled' ), Noodled_Settings::get_brand
     <button class="btn btn-sm" onclick="stopFocusTimer()" aria-label="<?php esc_attr_e( 'Stop focus timer', 'noodled' ); ?>" style="padding:2px 6px;font-size:10px"><?php echo $noodled_icon( 'x' ); ?></button>
   </div>
   <span class="status" id="status"></span>
-  <button class="btn btn-sm hide-mobile" onclick="syncPull()" id="syncPullBtn" title="<?php esc_attr_e( 'Sync with GitHub', 'noodled' ); ?>"><?php esc_html_e( 'Sync', 'noodled' ); ?></button>
+  <button class="btn btn-sm hide-mobile" onclick="syncPull()" id="syncPullBtn" title="<?php esc_attr_e( 'Sync with GitHub', 'noodled' ); ?>"><?php echo esc_html_x( 'Sync', 'button: sync with GitHub', 'noodled' ); ?></button>
   <?php if ( Noodled_Plaud::is_configured() && Noodled_Auth::is_owner() ) : ?>
   <button class="btn btn-sm" onclick="syncPlaud()" id="plaudSyncBtn" title="<?php esc_attr_e( 'Import Plaud recordings', 'noodled' ); ?>"><?php esc_html_e( 'Plaud', 'noodled' ); ?></button>
   <?php endif; ?>
@@ -146,13 +146,13 @@ echo esc_html( sprintf( __( '%s notes', 'noodled' ), Noodled_Settings::get_brand
         <input type="text" id="searchInput" placeholder="<?php esc_attr_e( 'Search notes...', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Search notes', 'noodled' ); ?>" oninput="onSearch()">
         <button class="search-clear" id="searchClear" type="button" onclick="clearSearch()" aria-label="<?php esc_attr_e( 'Clear search', 'noodled' ); ?>" hidden><?php echo $noodled_icon( 'x' ); ?></button>
       </span>
-      <button class="sort-btn search-scope" id="searchScopeBtn" onclick="toggleSearchScope()" title="<?php esc_attr_e( 'Search this notebook or everywhere', 'noodled' ); ?>"><?php esc_html_e( 'Here', 'noodled' ); ?></button>
-      <button class="sort-btn" id="sortBtn" onclick="cycleSort()" title="<?php esc_attr_e( 'Change sort order', 'noodled' ); ?>"><?php esc_html_e( 'Modified', 'noodled' ); ?></button>
+      <button class="sort-btn search-scope" id="searchScopeBtn" onclick="toggleSearchScope()" title="<?php esc_attr_e( 'Search this notebook or everywhere', 'noodled' ); ?>"><?php echo esc_html_x( 'Here', 'search scope: the current notebook only', 'noodled' ); ?></button>
+      <button class="sort-btn" id="sortBtn" onclick="cycleSort()" title="<?php esc_attr_e( 'Change sort order', 'noodled' ); ?>"><?php echo esc_html_x( 'Modified', 'sort order: by modified date', 'noodled' ); ?></button>
       <button class="sort-btn search-filter-btn" id="searchFilterBtn" type="button" onclick="showSearchFilters()" title="<?php esc_attr_e( 'Search filters', 'noodled' ); ?>" aria-label="<?php esc_attr_e( 'Search filters', 'noodled' ); ?>" aria-haspopup="true" aria-expanded="false" aria-controls="searchFilterMenu"><?php echo $noodled_icon( 'filter' ); ?></button>
       <div class="toolbar-dropdown search-filters" id="searchFilterMenu" aria-label="<?php esc_attr_e( 'Search filters', 'noodled' ); ?>"></div>
     </div>
     <div class="list-filters" id="listFilters">
-      <button class="filter-chip" id="fcAtt" onclick="toggleListFilter('att')" aria-pressed="false"><?php echo $noodled_icon( 'paperclip' ); ?> <?php esc_html_e( 'Files', 'noodled' ); ?></button>
+      <button class="filter-chip" id="fcAtt" onclick="toggleListFilter('att')" aria-pressed="false"><?php echo $noodled_icon( 'paperclip' ); ?> <?php echo esc_html_x( 'Files', 'list filter: notes with attachments', 'noodled' ); ?></button>
       <button class="filter-chip" id="fcTasks" onclick="toggleListFilter('tasks')" aria-pressed="false"><?php echo $noodled_icon( 'list-checks' ); ?> <?php esc_html_e( 'Tasks', 'noodled' ); ?></button>
     </div>
     <div class="pull-indicator" id="pullIndicator">&#8595; <?php esc_html_e( 'Pull to refresh', 'noodled' ); ?></div>
@@ -193,7 +193,7 @@ echo esc_html( sprintf( __( '%s notes', 'noodled' ), Noodled_Settings::get_brand
   </button>
   <button class="bottom-nav-item" onclick="syncPull()">
     <span class="bottom-nav-icon" aria-hidden="true"><?php echo $noodled_icon( 'refresh-cw' ); ?></span>
-    <span class="bottom-nav-label"><?php esc_html_e( 'Sync', 'noodled' ); ?></span>
+    <span class="bottom-nav-label"><?php echo esc_html_x( 'Sync', 'button: sync with GitHub', 'noodled' ); ?></span>
   </button>
   <button class="bottom-nav-item" onclick="toggleSidebar()">
     <span class="bottom-nav-icon" aria-hidden="true"><?php echo $noodled_icon( 'folder' ); ?></span>
