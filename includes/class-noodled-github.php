@@ -20,7 +20,7 @@ class Noodled_GitHub {
 		$token = $cfg['github_token'] ?? '';
 
 		if ( empty( $owner ) ) {
-			return new \WP_Error( 'noodled', 'GitHub owner not configured.' );
+			return new \WP_Error( 'noodled', __( 'GitHub owner not configured.', 'noodled' ) );
 		}
 
 		$url  = "https://api.github.com/repos/{$owner}/{$repo}/{$endpoint}";
