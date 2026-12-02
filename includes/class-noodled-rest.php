@@ -267,7 +267,10 @@ class Noodled_REST {
 		nocache_headers();
 		header( 'Cache-Control: no-store, no-cache, must-revalidate, private, max-age=0' );
 		header( 'Vary: Cookie' );
-		return is_user_logged_in() || Noodled_Auth::is_authenticated();
+		// A noodled identity is required: a WP admin or an app session. A WP login
+		// below manage_options is not one, and would otherwise act as user 0, which
+		// the name-based notebook lookups treat as "any owner".
+		return Noodled_Auth::is_authenticated();
 	}
 
 	/**
