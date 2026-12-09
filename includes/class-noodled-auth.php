@@ -706,6 +706,10 @@ class Noodled_Auth {
 		//    and the link never worked. The link path is instead capped per-IP
 		//    with generous headroom: a scanner on another IP can't lock the user
 		//    out, and honest re-clicks / refreshes don't trip it.
+		//    Because a per-IP cap alone lets an attacker rotating IPs guess a
+		//    6-digit PIN, FAILED link attempts are also counted per email (never
+		//    the attempts themselves, so scanner hits on the real link don't
+		//    count); at 10 failures the PIN is burned and must be re-requested.
 		if ( $by_link ) {
 			$rate_key = 'noodled_pinlink_' . md5( $_SERVER['REMOTE_ADDR'] ?? '' );
 			$cap      = 20;
@@ -725,7 +729,22 @@ class Noodled_Auth {
 			$email, $pin, gmdate( 'Y-m-d H:i:s' )
 		), ARRAY_A );
 
-		if ( ! $user ) return [ 'error' => __( 'Invalid or expired PIN', 'noodled' ), 'status' => 401 ];
+		if ( ! $user ) {
+			if ( $by_link ) {
+				$fail_key = 'noodled_pinlinkfail_' . md5( $email );
+				$fails    = (int) get_transient( $fail_key ) + 1;
+				if ( $fails >= 10 ) {
+					$wpdb->query( $wpdb->prepare(
+						"UPDATE {$wpdb->prefix}noodled_users SET token = NULL, token_expiry = NULL WHERE email = %s",
+						$email
+					) );
+					delete_transient( $fail_key );
+				} else {
+					set_transient( $fail_key, $fails, 15 * MINUTE_IN_SECONDS );
+				}
+			}
+			return [ 'error' => __( 'Invalid or expired PIN', 'noodled' ), 'status' => 401 ];
+		}
 		if ( $user['role'] === 'pending' ) return [ 'error' => __( 'Your account is still awaiting approval.', 'noodled' ), 'status' => 403 ];
 
 		// Clear rate limit on success
