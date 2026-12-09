@@ -631,10 +631,18 @@ function handleLaunchParams() {
     else if (p.get('noodled_share')) {
       const body = [p.get('text') || '', p.get('url') || ''].filter(Boolean).join('\n\n');
       const title = p.get('title') || '';
-      if (title || body) createNoteFromShared(title, body);
+      if (title || body) confirmShared(title, body).then(ok => { if (ok) createNoteFromShared(title, body); });
     }
     if (act || p.get('noodled_share')) history.replaceState(null, '', window.location.pathname);
   } catch (e) {}
+}
+// Anything can send a signed-in user to ?noodled_share=1, so ask before saving.
+// The text goes through showConfirm, which escapes it (shown as text, never HTML).
+function confirmShared(title, body) {
+  const preview = body.length > 200 ? body.slice(0, 200) + '…' : body;
+  const msg = sprintf( /* translators: %s: title of the incoming shared note */ __( 'Save this shared note? Title: "%s"', 'noodled' ), title || __( '(untitled)', 'noodled' ) )
+    + (preview ? '\n\n' + preview : '');
+  return showConfirm(msg, { okLabel: __( 'Save', 'noodled' ), cancelLabel: __( 'Discard', 'noodled' ) });
 }
 async function createNoteFromShared(title, body) {
   await doSave();
@@ -658,6 +666,7 @@ async function consumePendingShare() {
   const body = [rec.text || '', rec.url || ''].filter(Boolean).join('\n\n');
   const files = Array.isArray(rec.files) ? rec.files : [];
   if (!rec.title && !body && !files.length) return;
+  if (!(await confirmShared(rec.title || '', body))) return;
   if (!(await createNoteFromShared(rec.title || '', body))) return;
   for (const f of files) await attachFile(f);
 }
