@@ -312,12 +312,12 @@ class Noodled_Settings {
 				<?php foreach ( $days as $date => $count ) :
 					$h = $count ? max( 6, (int) round( $count / $peak * 80 ) ) : 3;
 					/* translators: 1: date, 2: number of notes created that day */
-					$bar_title = sprintf( _n( '%1$s · %2$d note', '%1$s · %2$d notes', $count, 'noodled' ), $date, $count );
+					$bar_title = sprintf( _n( '%1$s · %2$d note', '%1$s · %2$d notes', $count, 'noodled' ), wp_date( get_option( 'date_format' ), strtotime( $date . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) ), $count );
 					?>
 					<div class="bar" role="img" aria-label="<?php echo esc_attr( $bar_title ); ?>" title="<?php echo esc_attr( $bar_title ); ?>">
 						<b><?php echo $count ?: ''; ?></b>
 						<i style="height:<?php echo (int) $h; ?>%"></i>
-						<span><?php echo esc_html( gmdate( 'j', strtotime( $date ) ) ); ?></span>
+						<span><?php echo esc_html( wp_date( 'j', strtotime( $date . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) ) ); ?></span>
 					</div>
 				<?php endforeach; ?>
 			</div>

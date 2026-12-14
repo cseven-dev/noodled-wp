@@ -78,6 +78,7 @@ class Noodled_Plaud {
 			// Build a date prefix + filename for matching
 			$created_ts = ! empty( $rec['start_time'] ) ? (int) $rec['start_time'] / 1000 : 0;
 			$date_str   = $created_ts ? gmdate( 'Y-m-d', $created_ts ) : __( 'undated', 'noodled' );
+			// Slug source only (never shown): kept as fixed English so re-syncs match in any locale.
 			$title      = $date_str . ' - ' . ( $rec['filename'] ?? 'Recording' );
 			$slug       = self::safe_slug( $title );
 
@@ -123,7 +124,7 @@ class Noodled_Plaud {
 			$row = [
 				'slug'        => $slug,
 				'notebook_id' => $notebook_id,
-				'title'       => sanitize_text_field( $rec['filename'] ?? 'Recording' ),
+				'title'       => sanitize_text_field( $rec['filename'] ?? __( 'Recording', 'noodled' ) ),
 				'body'        => $body,
 				'source'      => 'plaud',
 				'created_at'  => $created_at,

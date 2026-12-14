@@ -174,6 +174,7 @@ class Noodled_App {
 	// share without a worker) or '' (carry on).
 	public static function early_route( array $get, string $method ): string {
 		if ( isset( $get['noodled_sw'] ) ) return 'sw';
+		if ( isset( $get['noodled_manifest'] ) ) return 'manifest';
 		if ( isset( $get['noodled_share'] ) && strtoupper( $method ) === 'POST' ) return 'share';
 		return '';
 	}
@@ -192,6 +193,36 @@ class Noodled_App {
 			header( $h );
 		}
 		readfile( NOODLED_PATH . 'assets/sw.js' );
+	}
+
+	// The PWA manifest with its visible strings translated. assets/manifest.json
+	// stays the single source for everything else (icons, share target, colours).
+	public static function manifest_data(): array {
+		$m = json_decode( (string) file_get_contents( NOODLED_PATH . 'assets/manifest.json' ), true );
+		if ( ! is_array( $m ) ) $m = [];
+		$m['description'] = __( 'Your notes, everywhere', 'noodled' );
+		$m['lang']        = str_replace( '_', '-', determine_locale() );
+		$m['dir']         = is_rtl() ? 'rtl' : 'ltr';
+		$names = [
+			'new'     => [ __( 'New note', 'noodled' ), __( 'New note', 'noodled' ) ],
+			'journal' => [ __( 'Daily journal', 'noodled' ), __( 'Journal', 'noodled' ) ],
+			'capture' => [ __( 'Quick capture', 'noodled' ), __( 'Capture', 'noodled' ) ],
+		];
+		foreach ( (array) ( $m['shortcuts'] ?? [] ) as $i => $sc ) {
+			$key = isset( $sc['url'] ) ? substr( (string) strrchr( $sc['url'], '=' ), 1 ) : '';
+			if ( isset( $names[ $key ] ) ) {
+				$m['shortcuts'][ $i ]['name']       = $names[ $key ][0];
+				$m['shortcuts'][ $i ]['short_name'] = $names[ $key ][1];
+			}
+		}
+		return $m;
+	}
+
+	private static function serve_manifest(): void {
+		header( 'Content-Type: application/manifest+json; charset=utf-8' );
+		header( 'Cache-Control: no-cache' );
+		header( 'X-Content-Type-Options: nosniff' );
+		echo wp_json_encode( self::manifest_data(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	}
 
 	// The app URL with noodled_share=1 plus the shared title, text and url (each
@@ -232,6 +263,10 @@ class Noodled_App {
 		$early  = self::early_route( $_GET, $method );
 		if ( $early === 'sw' ) {
 			self::serve_sw();
+			exit;
+		}
+		if ( $early === 'manifest' ) {
+			self::serve_manifest();
 			exit;
 		}
 		if ( $early === 'share' ) {

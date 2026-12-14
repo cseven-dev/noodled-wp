@@ -590,22 +590,40 @@ msgstr ""
 msgid "note"
 msgstr ""
 
-#. translators: 1: item type (note or notebook), 2: brand name.
+#. translators: %s is the brand name.
 #: includes/class-noodled-auth.php:507
 #, php-format
-msgid "A %1$s was shared with you on %2$s"
+msgid "A notebook was shared with you on %s"
 msgstr ""
 
-#. translators: 1: item type (note or notebook), 2: item title, 3: name of the person who shared it.
-#: includes/class-noodled-auth.php:510
+#. translators: %s is the brand name.
+#: includes/class-noodled-auth.php:514
 #, php-format
-msgid "The %1$s %2$s by %3$s is now shared with you."
+msgid "A note was shared with you on %s"
 msgstr ""
 
-#. translators: 1: item type (note or notebook), 2: item title.
-#: includes/class-noodled-auth.php:513
+#. translators: 1: notebook title, 2: name of the person who shared it.
+#: includes/class-noodled-auth.php:503
 #, php-format
-msgid "The %1$s %2$s is now shared with you."
+msgid "The notebook %1$s by %2$s is now shared with you."
+msgstr ""
+
+#. translators: %s is the notebook title.
+#: includes/class-noodled-auth.php:506
+#, php-format
+msgid "The notebook %s is now shared with you."
+msgstr ""
+
+#. translators: 1: note title, 2: name of the person who shared it.
+#: includes/class-noodled-auth.php:516
+#, php-format
+msgid "The note %1$s by %2$s is now shared with you."
+msgstr ""
+
+#. translators: %s is the note title.
+#: includes/class-noodled-auth.php:519
+#, php-format
+msgid "The note %s is now shared with you."
 msgstr ""
 
 #. translators: %s: site brand name
@@ -5497,4 +5515,8 @@ msgstr ""
 
 #: assets/js/noodled.js:7030
 msgid "Slash commands"
+msgstr ""
+
+#: includes/class-noodled-app.php
+msgid "Journal"
 msgstr ""

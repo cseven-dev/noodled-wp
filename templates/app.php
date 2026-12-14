@@ -36,7 +36,7 @@ $noodled_og_desc = esc_attr__( 'A fast, private, local-first markdown notes app.
 <meta name="twitter:description" content="<?php echo $noodled_og_desc; ?>">
 <meta name="twitter:image" content="<?php echo $noodled_og_img; ?>">
 <link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url( NOODLED_URL . 'assets/icon-192.png' ); ?>">
-<link rel="manifest" href="<?php echo esc_url( NOODLED_URL . 'assets/manifest.json' ); ?>">
+<link rel="manifest" href="<?php echo esc_url( add_query_arg( 'noodled_manifest', '1', Noodled_App::get_app_url() ) ); ?>">
 <!-- Fraunces (noodled display serif) is self-hosted in assets/fonts and declared
      via @font-face in noodled.css — no third-party Google Fonts request. Preload
      the normal weight so the branded dashboard headings paint without a flash. -->

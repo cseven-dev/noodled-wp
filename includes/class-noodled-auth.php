@@ -502,15 +502,29 @@ class Noodled_Auth {
 
 		$brand   = Noodled_Settings::get_brand_name();
 		$app     = self::get_app_url();
-		$kind_label = ( $kind === 'notebook' ) ? __( 'notebook', 'noodled' ) : __( 'note', 'noodled' );
-		/* translators: 1: item type (note or notebook), 2: brand name. */
-		$subject = sprintf( __( 'A %1$s was shared with you on %2$s', 'noodled' ), $kind_label, $brand );
-		if ( $sharer ) {
-			/* translators: 1: item type (note or notebook), 2: item title, 3: name of the person who shared it. */
-			$intro = sprintf( __( 'The %1$s %2$s by %3$s is now shared with you.', 'noodled' ), esc_html( $kind_label ), '<strong>' . esc_html( $title ) . '</strong>', '<strong>' . esc_html( $sharer ) . '</strong>' );
+		$is_nb = ( $kind === 'notebook' );
+		$t     = '<strong>' . esc_html( $title ) . '</strong>';
+		$by    = $sharer ? '<strong>' . esc_html( $sharer ) . '</strong>' : '';
+		if ( $is_nb ) {
+			/* translators: %s is the brand name. */
+			$subject = sprintf( __( 'A notebook was shared with you on %s', 'noodled' ), $brand );
+			if ( $sharer ) {
+				/* translators: 1: notebook title, 2: name of the person who shared it. */
+				$intro = sprintf( __( 'The notebook %1$s by %2$s is now shared with you.', 'noodled' ), $t, $by );
+			} else {
+				/* translators: %s is the notebook title. */
+				$intro = sprintf( __( 'The notebook %s is now shared with you.', 'noodled' ), $t );
+			}
 		} else {
-			/* translators: 1: item type (note or notebook), 2: item title. */
-			$intro = sprintf( __( 'The %1$s %2$s is now shared with you.', 'noodled' ), esc_html( $kind_label ), '<strong>' . esc_html( $title ) . '</strong>' );
+			/* translators: %s is the brand name. */
+			$subject = sprintf( __( 'A note was shared with you on %s', 'noodled' ), $brand );
+			if ( $sharer ) {
+				/* translators: 1: note title, 2: name of the person who shared it. */
+				$intro = sprintf( __( 'The note %1$s by %2$s is now shared with you.', 'noodled' ), $t, $by );
+			} else {
+				/* translators: %s is the note title. */
+				$intro = sprintf( __( 'The note %s is now shared with you.', 'noodled' ), $t );
+			}
 		}
 		/* translators: %s is the brand name. */
 		$body    = self::email_p( $intro )
